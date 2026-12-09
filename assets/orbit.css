@@ -1,0 +1,94 @@
+/* riley.dev — เล่นกับอวกาศ: ป้ายดาว, ซูมดาว, แผนที่ดาวข้างจอ, วาร์ปเปิดผลงาน (คู่กับ cosmos.js + orbit.js) */
+
+/* ---------- ป้ายชื่อดาวตอนชี้ ---------- */
+.planet-tag{position:fixed;left:0;top:0;z-index:70;pointer-events:none;display:grid;gap:3px;max-width:min(320px,70vw);
+  padding:12px 16px 13px;border-radius:16px;background:rgba(8,10,28,.62);border:1px solid rgba(170,178,255,.28);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 18px 50px -18px rgba(0,0,0,.9),0 0 30px -12px rgba(120,110,255,.6);
+  opacity:0;transition:opacity .18s ease;will-change:transform}
+.planet-tag.on{opacity:1}
+.planet-tag b{font:italic 400 26px/1.05 var(--serif);color:#F4F2FF}
+.planet-tag span{font:500 10.5px/1.2 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#9FA6FF}
+.planet-tag small{font-size:13px;line-height:1.45;color:#C9CCEA;margin-top:2px}
+.planet-tag.focused small{color:#EEF0FF}
+
+/* ชี้ดาวได้: เคอร์เซอร์กลายเป็นวงซูม / ลากหมุน */
+html.on-planet body{cursor:pointer}
+html.spinning,html.spinning *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+html.on-planet .cur-ring::before{left:-34px;top:-34px;width:68px;height:68px;border:1px dashed rgba(220,224,255,.9);background:rgba(140,140,255,.1)}
+html.on-planet .cur-ring::after,html.spinning .cur-ring::after{position:absolute;left:0;top:44px;transform:translateX(-50%);white-space:nowrap;
+  font:600 10.5px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.16em;color:#DCDFFF;text-shadow:0 1px 8px #02030a}
+html.on-planet .cur-ring::after{content:"ZOOM"}
+html.spinning .cur-ring::after{content:"SPIN";top:30px}
+html.planet-focus .cur-ring::after{content:"BACK"}
+html.planet-focus.on-planet .cur-ring::after{content:"POKE"}
+
+/* ซูมดาวอยู่: เนื้อหาจางลงให้เห็นดาวเต็มตา คลิกที่ไหนก็กลับ */
+html.cosmos-on main{transition:opacity .45s ease}
+html.planet-focus main{opacity:.06;pointer-events:none}
+html.planet-focus .planet-tag{max-width:min(360px,80vw)}
+
+/* ป้ายบอกวิธีเล่นในหน้าแรก */
+.cosmos-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;margin:0;display:flex;align-items:center;gap:10px;white-space:nowrap;
+  font:500 11px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#AEB3E6;opacity:.8;
+  transition:opacity .4s ease;pointer-events:none}
+.cosmos-hint i{width:18px;height:18px;border-radius:50%;border:1px dashed rgba(200,204,255,.8);flex:none}
+html.spun .cosmos-hint{opacity:0}
+@media (max-width:1000px){.cosmos-hint{display:none}}
+
+/* ---------- แผนที่ดาวข้างจอ ---------- */
+html.has-rail .progress{display:none}
+.orbit-rail{position:fixed;right:20px;top:50%;height:min(62vh,520px);width:36px;transform:translateY(-50%);z-index:55;--p:0}
+.or-track{position:absolute;left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%);background:rgba(170,178,255,.18);border-radius:1px}
+.or-fill{position:absolute;inset:0;transform-origin:50% 0;transform:scaleY(var(--p));background:linear-gradient(#3A2BFF,#8C8CFF,#EEF0FF);box-shadow:0 0 10px rgba(140,140,255,.8)}
+.or-dot{position:absolute;left:50%;top:var(--y);width:30px;height:30px;margin:0;padding:0;border:0;background:none;transform:translate(-50%,-50%);
+  display:grid;place-items:center;cursor:pointer;color:inherit}
+.or-dot i{width:10px;height:10px;border-radius:50%;background:#7C80B8 center/200% 100%;opacity:.6;
+  box-shadow:inset -3px -2px 5px rgba(0,0,0,.65);transition:width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1),opacity .25s,box-shadow .25s}
+.or-dot.home i{background:radial-gradient(circle,#FFF 0,#C9C2FF 25%,#6E5CFF 55%,transparent 72%);box-shadow:none}
+.or-dot.ring i{position:relative;overflow:visible}
+.or-dot.ring i::after{content:"";position:absolute;left:50%;top:50%;width:190%;height:46%;transform:translate(-50%,-50%) rotate(-18deg);
+  border-radius:50%;border:1.5px solid rgba(240,220,174,.75);pointer-events:none}
+.or-dot.past i{opacity:.95}
+.or-dot.on i{width:20px;height:20px;opacity:1;box-shadow:inset -5px -3px 8px rgba(0,0,0,.6),0 0 0 3px rgba(2,3,10,.8),0 0 0 4px rgba(170,178,255,.7),0 0 18px rgba(140,140,255,.8)}
+.or-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:6px 10px;border-radius:99px;
+  font:500 12px/1 var(--sans);color:#EEF0FF;background:rgba(8,10,28,.75);border:1px solid rgba(170,178,255,.25);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+@media (hover:hover) and (pointer:fine){
+  .or-dot:hover i{width:16px;height:16px;opacity:1}
+  .or-dot:hover .or-tip{opacity:1;transform:translate(0,-50%)}
+}
+.or-dot:focus-visible{outline:none}
+.or-dot:focus-visible i{box-shadow:0 0 0 2px #02030a,0 0 0 4px #EEF0FF}
+.or-dot:focus-visible .or-tip{opacity:1;transform:translate(0,-50%)}
+/* จรวดวิ่งตามการเลื่อน หันหัวตามทิศ */
+.or-rocket{position:absolute;left:-14px;top:calc(var(--p) * 100%);width:12px;height:20px;transform:translate(-50%,-50%) rotate(180deg);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;filter:drop-shadow(0 0 6px rgba(140,140,255,.9))}
+.orbit-rail.up .or-rocket{transform:translate(-50%,-50%) rotate(0deg)}
+.or-rocket svg{width:100%;height:100%;display:block;overflow:visible}
+.or-rocket .bd{fill:#EEF0FF}.or-rocket .fn{fill:#8C8CFF}.or-rocket .wd{fill:#3A2BFF}
+.or-rocket .fl{fill:#FFB45A;transform-origin:12px 31px;animation:flame .16s ease-in-out infinite alternate}
+@keyframes flame{from{transform:scaleY(.7);opacity:.75}to{transform:scaleY(1.25);opacity:1}}
+
+/* มือถือ: แถบแนวนอนบนสุด ใช้บอกว่าอยู่ดาวไหน (กดไม่ได้ จุดเล็กเกินนิ้ว) */
+@media (max-width:1199px){
+  .orbit-rail{left:12px;right:12px;top:0;width:auto;height:11px;transform:none;pointer-events:none}
+  .or-track{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px;transform:translateY(-50%)}
+  .or-fill{transform-origin:0 50%;transform:scaleX(var(--p))}
+  .or-dot{left:var(--y);top:50%;width:14px;height:14px}
+  .or-dot i{width:6px;height:6px}
+  .or-dot.on i{width:11px;height:11px;box-shadow:inset -2px -1px 3px rgba(0,0,0,.6),0 0 0 2px rgba(2,3,10,.8),0 0 10px rgba(140,140,255,.8)}
+  .or-dot.ring i::after{border-width:1px}
+  .or-tip{display:none}
+  .or-rocket{left:calc(var(--p) * 100%);top:50%;width:8px;height:13px;transform:translate(-50%,-50%) rotate(90deg)}
+  .orbit-rail.up .or-rocket{transform:translate(-50%,-50%) rotate(-90deg)}
+}
+
+/* ---------- วาร์ปตอนเปิดผลงาน ---------- */
+.hyper{position:fixed;inset:0;width:100vw;height:100vh;z-index:75;pointer-events:none;display:none}
+.hyper.on{display:block}
+.jumping{filter:brightness(1.35);transition:filter .3s ease}
+
+@media (prefers-reduced-motion: reduce){.or-rocket .fl{animation:none}.or-rocket,.or-dot i{transition:none}}
+/* ภาษาไทยไม่ถ่างตัวอักษร (ถ่างแล้วอ่านยาก) */
+html[lang=th] .planet-tag span{font:500 12px/1.2 var(--sans);letter-spacing:.02em;text-transform:none}

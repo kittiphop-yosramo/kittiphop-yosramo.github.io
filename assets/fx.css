@@ -1,0 +1,74 @@
+/* riley.dev — หน้าโหลดนับถอยหลัง, ปุ่มเสียง, วงเครื่องมือรอบรูป, ซูเปอร์โนวา, หลุมดำ (คู่กับ fx.js) */
+
+/* ---------- หน้าโหลด: T-minus 3·2·1 แล้วจรวดพุ่ง ---------- */
+.loader{overflow:hidden;background:radial-gradient(80% 60% at 50% 60%,#14123A 0,#05060F 70%)}
+.loader-tag{position:absolute;top:calc(50% - clamp(90px,12vw,150px));left:0;right:0;margin:0;text-align:center;
+  font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.42em;text-transform:uppercase;color:#9FA6FF}
+.loader-word{font-size:clamp(90px,16vw,200px);font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#FFF 20%,#C9C2FF 60%,#8C7CFF);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 30px rgba(120,100,255,.55))}
+.loader-word.swap{opacity:0;filter:blur(6px)}
+.loader-count{font:500 clamp(14px,1.6vw,18px)/1 ui-monospace,"SF Mono",Menlo,monospace!important;letter-spacing:.12em;color:#AEB3E6;bottom:52px!important}
+.loader-rocket{position:absolute;left:50%;bottom:-120px;width:34px;height:76px;transform:translateX(-50%);overflow:visible;
+  filter:drop-shadow(0 0 14px rgba(140,140,255,.9))}
+.loader-rocket .lr-bd{fill:#EEF0FF}.loader-rocket .lr-wd{fill:#3A2BFF}.loader-rocket .lr-fn{fill:#8C8CFF}
+.loader-rocket .lr-fl{fill:#FFB45A;transform-origin:20px 66px;animation:lrflame .09s ease-in-out infinite alternate}
+@keyframes lrflame{from{transform:scaleY(.8)}to{transform:scaleY(1.35)}}
+.loader.launch .loader-rocket{animation:liftoff .62s cubic-bezier(.6,0,.9,.5) forwards}
+@keyframes liftoff{0%{transform:translate(-50%,0)}15%{transform:translate(-50%,-90px)}100%{transform:translate(-50%,-125vh)}}
+.loader.launch .loader-word{animation:shake .08s linear infinite}
+@keyframes shake{0%{transform:translate(1px,0)}50%{transform:translate(-1px,1px)}100%{transform:translate(0,-1px)}}
+.loader.done{transition:opacity .5s ease .05s,visibility .5s,transform .6s cubic-bezier(.5,0,.75,0);transform:scale(1.15)}
+
+/* ---------- ปุ่มเสียง ---------- */
+.snd-btn{height:36px;width:40px;border-radius:99px;border:1px solid var(--line);background:none;color:inherit;display:grid;place-items:center;flex:0 0 auto;padding:0;cursor:pointer}
+.snd-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.snd-btn .spk{fill:currentColor;stroke:none}
+.snd-btn .w1,.snd-btn .w2{opacity:0;transition:opacity .2s}
+.snd-btn.on .w1,.snd-btn.on .w2{opacity:1}
+.snd-btn.on .x{opacity:0}
+.snd-btn.on{background:rgba(140,140,255,.18);border-color:rgba(170,178,255,.55)}
+.snd-btn:active{transform:scale(.94)}
+.snd-btn:focus-visible{outline:2px solid #EEF0FF;outline-offset:2px}
+
+/* ---------- เครื่องมือโคจรรอบรูป ---------- */
+.tool-orbit{position:absolute;inset:0;pointer-events:none}   /* ไม่ตั้ง z-index: ให้ชิปเรียงหน้า/หลังกับรูปได้จริง */
+.tool-chip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;will-change:transform,opacity;
+  padding:7px 12px 7px 9px;border-radius:99px;font:500 12.5px/1 var(--sans);color:#E8EAFF;
+  background:rgba(10,12,32,.62);border:1px solid rgba(170,178,255,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 8px 24px -10px rgba(0,0,0,.8)}
+.tool-chip i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.hero .viewfinder{z-index:1}
+@media (max-width:760px){.tool-chip{font-size:11px;padding:5px 9px 5px 7px}}
+
+/* ---------- ซูเปอร์โนวา ---------- */
+.nova{position:fixed;inset:0;z-index:85;pointer-events:none;overflow:hidden}
+.nv-flash{position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#FFF 0,#FFE3A8 12%,rgba(255,150,80,.5) 30%,transparent 65%);
+  animation:nvflash 2.2s ease-out forwards}
+@keyframes nvflash{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
+.nv-ring{position:absolute;left:var(--x);top:var(--y);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
+  border:2px solid rgba(255,230,180,.9);box-shadow:0 0 30px rgba(255,170,90,.8),inset 0 0 20px rgba(255,200,140,.6);
+  animation:nvring 1.8s cubic-bezier(.1,.7,.3,1) forwards}
+.nv-ring.r2{animation-delay:.18s;border-color:rgba(180,160,255,.8)}
+.nv-ring.r3{animation-delay:.36s;border-width:1px}
+@keyframes nvring{from{transform:scale(.2);opacity:1}to{transform:scale(60);opacity:0}}
+.nova b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:italic 400 clamp(48px,9vw,120px)/1 var(--serif);
+  color:#FFF8EC;text-shadow:0 0 40px rgba(255,170,90,.9);animation:nvtext 3.2s ease forwards}
+@keyframes nvtext{0%,10%{opacity:0;letter-spacing:.3em}30%{opacity:1;letter-spacing:0}75%{opacity:1}100%{opacity:0}}
+
+/* ---------- หลุมดำ ---------- */
+.bh{position:fixed;left:50%;top:50%;z-index:4;width:min(46vmin,420px);aspect-ratio:1;margin:calc(min(46vmin,420px) / -2) 0 0 calc(min(46vmin,420px) / -2);
+  pointer-events:none;animation:bhin .9s cubic-bezier(.2,.8,.2,1) both}
+.bh::before{content:"";position:absolute;inset:-35%;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent,rgba(255,160,80,.9),rgba(255,90,160,.6),transparent 40%,rgba(140,120,255,.8),rgba(255,200,120,.9),transparent 80%);
+  -webkit-mask:radial-gradient(circle,transparent 30%,#000 36%,transparent 70%);mask:radial-gradient(circle,transparent 30%,#000 36%,transparent 70%);
+  filter:blur(6px);animation:bhspin 1.1s linear infinite}
+.bh i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#000 0,#000 58%,rgba(0,0,0,.6) 66%,transparent 72%);
+  box-shadow:0 0 60px 10px rgba(255,170,90,.35)}
+.bh.closing{animation:bhout .7s cubic-bezier(.6,0,.4,1) .45s forwards}
+@keyframes bhin{from{transform:scale(0) rotate(-90deg)}}
+@keyframes bhout{to{transform:scale(0) rotate(180deg);opacity:0}}
+@keyframes bhspin{to{transform:rotate(360deg)}}
+html.bh-on .nav,html.bh-on .orbit-rail,html.bh-on .cur-ring,html.bh-on .cur-dot{opacity:0;transition:opacity .5s}
+/* ภาษาไทยไม่ถ่างตัวอักษร */
+html[lang=th] .cosmos-hint{font:500 12.5px/1 var(--sans);letter-spacing:.02em;text-transform:none}

@@ -1,0 +1,98 @@
+{
+  "_note": "ข้อความบนเว็บ riley.dev แก้ได้เลย ช่องที่ว่างไว้จะไม่แสดงบนเว็บ ช่องที่ลงท้าย _en คือข้อความตอนกดปุ่ม EN",
+  "name": "Riley",
+  "site": "riley.dev",
+  "roles": [
+    "short films",
+    "scary true stories",
+    "3D models",
+    "shop clips",
+    "my own tools"
+  ],
+  "intro": "ผมทำคลิปแนวตั้ง หนังสั้น และงาน 3D ตั้งแต่เขียนเรื่องจนเรนเดอร์ออกมา แล้วสร้างเครื่องมือหลังบ้านไว้ใช้เองให้ทุกอย่างเร็วขึ้น",
+  "about_title": "About My Work",
+  "about": [
+    "I explore business, technology, data, and design. I enjoy learning by doing, solving problems, and turning ideas into real projects. I always look for better ways to work and create something useful."
+  ],
+  "toolbox": [
+    "Claude Code",
+    "Codex",
+    "HyperFrames",
+    "CapCut",
+    "ElevenLabs",
+    "Blender",
+    "Three.js",
+    "ffmpeg",
+    "Python",
+    "JavaScript",
+    "React",
+    "Supabase",
+    "Netlify"
+  ],
+  "expertise": [
+    {
+      "title": "Vertical clips & film",
+      "body": "เขียนเรื่อง พากย์ ตัดต่อ และทำ motion graphics สำหรับ TikTok ทั้งงานเล่าเรื่องจริง หนังสั้น และคลิปขายของ",
+      "items": [
+        "บทและฮุค 3 วินาทีแรก",
+        "เสียงพากย์ไทยด้วย AI",
+        "ตัวละคร 2D ที่ขยับได้",
+        "ซับไทยและ motion"
+      ],
+      "project": "rileyv",
+      "body_en": "Vertical clips and motion graphics for TikTok: true stories, short films and shop promos. I write, voice, cut and animate them.",
+      "items_en": [
+        "A hook in the first 3 seconds",
+        "Thai AI voice-over",
+        "2D characters that move",
+        "Thai captions and motion"
+      ]
+    },
+    {
+      "title": "3D & Blender",
+      "body": "ปั้นโมเดล จัดแสง และเรนเดอร์ ทั้งของใช้ เครื่องจักร และฉากสำหรับคลิป",
+      "items": [
+        "โมเดลเครื่องจักรสมจริง",
+        "ออกแบบบูธและตู้ขายของ",
+        "ฉาก 3D สำหรับคลิปจำลองเหตุการณ์"
+      ],
+      "project": "robot-arm",
+      "body_en": "Modelling, lighting and rendering: products, machines and sets for clips.",
+      "items_en": [
+        "Realistic machine models",
+        "Booth and kiosk design",
+        "3D sets for reenactment clips"
+      ]
+    },
+    {
+      "title": "Web & tools",
+      "body": "ทำเว็บและเครื่องมือที่ใช้งานจริง ตั้งแต่เว็บร้าน แอปสต็อก จนถึงหลังบ้านทำคลิปของตัวเอง",
+      "items": [
+        "เว็บร้านค้า",
+        "แอปจัดการสต็อก",
+        "คลังไฟล์และระบบแบ่งช็อต",
+        "ต่อ AI เข้ากับงานประจำวัน"
+      ],
+      "project": "riley-studio",
+      "body_en": "Websites and tools people actually use, from a shop site and a stock app to my own clip-making back office.",
+      "items_en": [
+        "Shop websites",
+        "Stock-management apps",
+        "Asset library and shot detection",
+        "Plugging AI into daily work"
+      ]
+    }
+  ],
+  "contact_title": "Got a story to tell? Let's make it move.",
+  "contacts": {
+    "email": "",
+    "tiktok": "",
+    "instagram": "",
+    "youtube": "",
+    "github": ""
+  },
+  "intro_en": "I make vertical clips, short films and 3D work, from the first line of the story to the final render, and I build my own back-office tools to make all of it faster.",
+  "about_en": [
+    "I explore business, technology, data, and design. I enjoy learning by doing, solving problems, and turning ideas into real projects. I always look for better ways to work and create something useful."
+  ]
+}

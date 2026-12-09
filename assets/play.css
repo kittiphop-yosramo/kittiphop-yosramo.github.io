@@ -1,0 +1,44 @@
+/* riley.dev — interaction layer (คู่กับ play.js) */
+/* เคอร์เซอร์ */
+.has-cur, .has-cur a, .has-cur button, .has-cur .work{cursor:none}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;will-change:transform}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#EEF0FF;mix-blend-mode:difference}
+.cur-ring{width:0;height:0}
+.cur-ring::before{content:"";position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(170,178,255,.6);
+  transition:all .28s cubic-bezier(.2,.8,.2,1)}
+.cur-ring.link::before{left:-26px;top:-26px;width:52px;height:52px;background:rgba(140,140,255,.12);border-color:rgba(170,178,255,.9)}
+.cur-ring.big::before{left:-44px;top:-44px;width:88px;height:88px;background:#EEF0FF;border-color:transparent}
+.cur-ring.press::before{transform:scale(.8)}
+.cur-ring span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:600 12px/1 var(--sans,system-ui);letter-spacing:.04em;color:#05060F;
+  opacity:0;transition:opacity .2s}
+.cur-ring.big span{opacity:1}
+.cur-off .cur-dot,.cur-off .cur-ring{opacity:0}
+
+/* ปุ่มแม่เหล็ก */
+.mag{transition:transform .18s ease-out !important}
+.btn,.nav nav a,.nav-mark,.lang-btn,.theme-btn,#filters button,.hc-btn,.contact-links a,.scroll-btns button{transition:transform .45s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+
+/* การ์ดผลงานเอียง + แสงสะท้อน */
+.work .wm{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) skewY(var(--skew,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.work.tilting .wm{transition:transform .08s linear}
+.work .wm::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),rgba(140,140,255,.08) 35%,transparent 60%);mix-blend-mode:screen}
+.work.tilting .wm::after{opacity:1}
+.reel > *{transform:skewX(var(--skew,0deg));transition:transform .3s ease-out}
+
+/* แถบความคืบหน้าบนสุด */
+.progress{position:fixed;left:0;top:0;right:0;height:2px;z-index:60;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,#3A2BFF,#8C8CFF,#EEF0FF);box-shadow:0 0 12px rgba(140,140,255,.8)}
+
+/* คลื่นแสงตอนแตะ */
+.btn,.work .wm,#filters button,.hc-btn{position:relative;overflow:hidden}
+.ripple{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;z-index:5;
+  background:rgba(200,204,255,.55);animation:ripple .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ripple{to{transform:scale(40);opacity:0}}
+
+/* ฝนดาวตก */
+.meteor{position:fixed;top:-10vh;z-index:9998;width:2px;height:120px;pointer-events:none;border-radius:2px;
+  background:linear-gradient(to bottom,transparent,#EEF0FF);filter:drop-shadow(0 0 6px #8C8CFF);transform:rotate(25deg);animation:meteor 1s linear forwards}
+@keyframes meteor{to{transform:translate(-60vw,130vh) rotate(25deg);opacity:.2}}
+
+@media (prefers-reduced-motion: reduce){.cur-dot,.cur-ring,.progress,.ripple,.meteor{display:none}}

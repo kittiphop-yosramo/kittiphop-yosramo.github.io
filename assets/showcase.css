@@ -1,0 +1,52 @@
+/* riley.dev — ตอนผลงาน: แยกหัวข้อ งานเรียงข้างกันแถวละ 2 รูปและคลิปทุกชิ้นโชว์ในหน้าเลย (คู่กับ renderWork ใน site.js) */
+#workGrid.work-grid{display:block}
+.wsec{scroll-margin-top:96px;padding-top:24px}
+.wsec + .wsec{margin-top:40px;border-top:1px solid rgba(170,178,255,.16);padding-top:36px}
+.wsec-h{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:6px 18px;margin-bottom:18px}
+.wsec-h > *,.proj-info > *{margin:0!important}
+.wsec-h h3{font:700 clamp(34px,4.4vw,60px)/1 var(--sans);letter-spacing:-.035em;color:#F2F3FF}
+.wsec-h span{font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9FA6FF}
+.wsec-h p{grid-column:1/-1;color:var(--muted);font-size:16px;max-width:60ch}
+
+/* งานแต่ละชิ้นเป็นการ์ดเดียว แถวละ 2 ชิ้น */
+.wsec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.proj{min-width:0}
+.proj{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:18px;border:1px solid rgba(170,178,255,.14);
+  background:rgba(7,8,24,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.proj-k{font:500 11px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9FA6FF}
+.proj-info h4{font:650 clamp(20px,1.7vw,24px)/1.15 var(--sans);letter-spacing:-.02em;color:#F2F3FF;margin-top:8px!important}
+.proj-sub{color:#C9CCF5;font-size:14.5px;margin-top:3px!important}
+.proj-sum{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:8px!important}
+.proj-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px!important;padding:0;list-style:none}
+.proj-tools li{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid rgba(170,178,255,.22);color:#C9CCF5;background:rgba(10,12,32,.5)}
+.proj-link{display:inline-block;margin-top:10px!important;font-size:13px;color:#C9CCF5;text-decoration:underline;text-underline-offset:3px}
+.proj-soon{color:var(--muted);font-size:14px}
+
+/* รูปและคลิปของงาน: สูงเท่ากัน กว้างตามสัดส่วนจริง */
+.proj-media{display:flex;gap:10px;align-items:flex-start;max-width:calc(var(--sum) * var(--rowh, 300px) + (var(--n) - 1) * 10px)}
+/* แต่ละชิ้นกว้างตามสัดส่วนภาพ ทุกชิ้นในแถวสูงเท่ากัน และเต็มความกว้างการ์ดพอดี */
+.pm-m{position:relative;aspect-ratio:var(--ar);flex:var(--g) 1 0;min-width:0;padding:0;border:1px solid rgba(170,178,255,.2);border-radius:12px;overflow:hidden;cursor:pointer;background:#0A0B1C;
+  box-shadow:0 14px 34px -18px rgba(0,0,0,.95);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .3s}
+/* มีชิ้นเดียว: ไม่ต้องขยายเต็มการ์ด (แนวตั้งจะสูงเกิน) */
+.pm-m:only-child{flex:none;width:min(100%,460px)}
+.pm-m.vert:only-child{width:170px}
+.pm-m img,.pm-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pm-m video{opacity:0;transition:opacity .4s}
+.pm-m.playing video{opacity:1}
+.pm-play{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(6,7,20,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pm-play svg{width:11px;height:11px;fill:#F2F3FF}
+.pm-cap{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font:600 11px/1.25 var(--sans);color:#F2F3FF;text-align:left;
+  background:linear-gradient(transparent,rgba(4,5,16,.9));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (hover:hover) and (pointer:fine){
+  .pm-m:hover{transform:translateY(-3px);border-color:rgba(210,214,255,.7);box-shadow:0 22px 50px -18px rgba(90,80,255,.7)}
+}
+.pm-m:focus-visible{outline:2px solid #EEF0FF;outline-offset:2px}
+
+@media (max-width:900px){
+  .wsec-grid{grid-template-columns:minmax(0,1fr)}
+  .proj-media{max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .pm-m{flex:none;height:160px;scroll-snap-align:start}
+  .pm-m.vert{height:240px}
+  .pm-m:only-child{width:auto;height:190px}
+  .pm-m.vert:only-child{height:280px}
+}

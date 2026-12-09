@@ -1,0 +1,579 @@
+{
+ "built": "2026-12-09",
+ "stats": {
+  "clips": 18,
+  "channels": 6,
+  "games": 0,
+  "library": 4734,
+  "projects": 16
+ },
+ "projects": [
+  {
+   "slug": "rileyv",
+   "title": "rileyv",
+   "subtitle": "Scary true stories, retold",
+   "cat": "film",
+   "year": 2026,
+   "summary": "ช่อง TikTok คลิปแนวตั้ง 2D เล่าเรื่องจริงและข่าวในอดีตที่น่ากลัว พากย์ไทย ซับไทย ตัวละครขยับได้ และหักมุมตอนจบ ตรวจข้อเท็จจริงทุกตอนก่อนลง",
+   "summary_en": "A TikTok channel of vertical 2D clips retelling frightening true stories and old news. Thai voice-over and captions, characters that move, and a twist at the end. Every episode is fact-checked before it goes up.",
+   "tools": [
+    "HyperFrames",
+    "ElevenLabs",
+    "Claude Code",
+    "ffmpeg"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "EP06 โมนาลิซา ภาพที่หายไป",
+     "poster": "assets/media/rileyv/v0-poster.jpg?v=1796065253",
+     "preview": "assets/media/rileyv/v0-preview.mp4?v=1796799092",
+     "w": 1080,
+     "h": 1920,
+     "dur": 175.4,
+     "watch": "assets/media/rileyv/v0-watch.mp4?v=1796799111"
+    },
+    {
+     "type": "video",
+     "title": "EP05 อัลคาทราซ หัวบนหมอน",
+     "poster": "assets/media/rileyv/v1-poster.jpg?v=1796065277",
+     "preview": "assets/media/rileyv/v1-preview.mp4?v=1796799112",
+     "w": 1080,
+     "h": 1920,
+     "dur": 42.1,
+     "watch": "assets/media/rileyv/v1-watch.mp4?v=1796799122"
+    },
+    {
+     "type": "video",
+     "title": "EP04 BTK",
+     "poster": "assets/media/rileyv/v2-poster.jpg?v=1796065288",
+     "preview": "assets/media/rileyv/v2-preview.mp4?v=1796799124",
+     "w": 1080,
+     "h": 1920,
+     "dur": 80.8,
+     "watch": "assets/media/rileyv/v2-watch.mp4?v=1796799149"
+    },
+    {
+     "type": "video",
+     "title": "EP03 เรือแมรีเซเลสต์",
+     "poster": "assets/media/rileyv/v3-poster.jpg?v=1796065314",
+     "preview": "assets/media/rileyv/v3-preview.mp4?v=1796799151",
+     "w": 1080,
+     "h": 1920,
+     "dur": 69.1,
+     "watch": "assets/media/rileyv/v3-watch.mp4?v=1796799173"
+    }
+   ],
+   "works": 6
+  },
+  {
+   "slug": "3d-reenactment",
+   "title": "3D Reenactment",
+   "subtitle": "True events, rebuilt in 3D",
+   "cat": "film",
+   "year": 2026,
+   "summary": "ช่องคลิปแนวตั้ง 3D จำลองเหตุการณ์จริง เล่าเป็นภาษาไทย พร้อมชื่อ คำอธิบาย และแฮชแท็กสำหรับโพสต์ทุกตอน",
+   "summary_en": "A vertical 3D channel that rebuilds real events, narrated in Thai, with a title, description and hashtags ready for every episode.",
+   "tools": [
+    "Three.js",
+    "HyperFrames",
+    "ElevenLabs",
+    "Claude Code"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "EP03 ทะเลสาบไนออส",
+     "poster": "assets/media/3d-reenactment/v0-poster.jpg?v=1796065338",
+     "preview": "assets/media/3d-reenactment/v0-preview.mp4?v=1796799205",
+     "w": 1080,
+     "h": 1920,
+     "dur": 60.1,
+     "watch": "assets/media/3d-reenactment/v0-watch.mp4?v=1796799254"
+    },
+    {
+     "type": "video",
+     "title": "EP02 สะพานทาโคมา",
+     "poster": "assets/media/3d-reenactment/v1-poster.jpg?v=1796065363",
+     "preview": "assets/media/3d-reenactment/v1-preview.mp4?v=1796799260",
+     "w": 1080,
+     "h": 1920,
+     "dur": 60.1,
+     "watch": "assets/media/3d-reenactment/v1-watch.mp4?v=1796799291"
+    },
+    {
+     "type": "video",
+     "title": "EP01 น้ำท่วมกากน้ำตาล",
+     "poster": "assets/media/3d-reenactment/v2-poster.jpg?v=1796065386",
+     "preview": "assets/media/3d-reenactment/v2-preview.mp4?v=1796799296",
+     "w": 1080,
+     "h": 1920,
+     "dur": 60.5,
+     "watch": "assets/media/3d-reenactment/v2-watch.mp4?v=1796799331"
+    }
+   ],
+   "works": 3
+  },
+  {
+   "slug": "order-2am",
+   "title": "ออเดอร์ตีสอง",
+   "subtitle": "A short film with a sticker cast",
+   "cat": "film",
+   "year": 2026,
+   "summary": "หนังสั้นแนวตั้งเรื่องไรเดอร์ส่งของตอนตีสอง เล่าด้วยตัวละคร 2D แบบสติกเกอร์และ motion graphics",
+   "summary_en": "A vertical short film about a delivery rider at 2 a.m., told with a cast of 2D sticker characters and motion graphics.",
+   "tools": [
+    "HyperFrames",
+    "Motion graphics",
+    "Claude Code"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "ออเดอร์ตีสอง",
+     "poster": "assets/media/order-2am/v0-poster.jpg?v=1796065406",
+     "preview": "assets/media/order-2am/v0-preview.mp4?v=1796799334",
+     "w": 1080,
+     "h": 1920,
+     "dur": 127.9,
+     "watch": "assets/media/order-2am/v0-watch.mp4?v=1796799351"
+    }
+   ],
+   "works": 1
+  },
+  {
+   "slug": "mozone-clips",
+   "title": "MOZONE & MCLUB 9999",
+   "subtitle": "Shop clips with a mascot",
+   "cat": "film",
+   "year": 2026,
+   "summary": "คลิปโปรโมทร้านมือถือแบบการ์ตูนสติกเกอร์ มาสคอตประจำร้าน motion แน่น ใช้เสียงเอฟเฟกต์แทนเพลง พิมพ์สคริปต์แล้วระบบเลือกท่าให้เอง",
+   "summary_en": "Cartoon sticker promos for a phone shop, starring the shop's mascot. Dense motion, sound effects instead of music. I type the script and the system picks the moves.",
+   "tools": [
+    "HyperFrames",
+    "CapCut",
+    "Claude Code"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "โปรโมต มือถือพร้อมขาย การ์ตูน",
+     "poster": "assets/media/mozone-clips/v0-poster.jpg?v=1796804631",
+     "preview": "assets/media/mozone-clips/v0-preview.mp4?v=1796804632",
+     "w": 1080,
+     "h": 1920,
+     "dur": 61.8,
+     "watch": "assets/media/mozone-clips/v0-watch.mp4?v=1796804645"
+    },
+    {
+     "type": "video",
+     "title": "เล่าเรื่อง จอผีสิง",
+     "poster": "assets/media/mozone-clips/v1-poster.jpg?v=1796804646",
+     "preview": "assets/media/mozone-clips/v1-preview.mp4?v=1796804646",
+     "w": 1080,
+     "h": 1920,
+     "dur": 57.6,
+     "watch": "assets/media/mozone-clips/v1-watch.mp4?v=1796804657"
+    },
+    {
+     "type": "video",
+     "title": "เล่าเรื่อง ข้อความสุดท้ายของแม่",
+     "poster": "assets/media/mozone-clips/v2-poster.jpg?v=1796804657",
+     "preview": "assets/media/mozone-clips/v2-preview.mp4?v=1796804658",
+     "w": 1080,
+     "h": 1920,
+     "dur": 71.9,
+     "watch": "assets/media/mozone-clips/v2-watch.mp4?v=1796804671"
+    },
+    {
+     "type": "video",
+     "title": "แนะนำร้าน",
+     "poster": "assets/media/mozone-clips/v3-poster.jpg?v=1796804671",
+     "preview": "assets/media/mozone-clips/v3-preview.mp4?v=1796804672",
+     "w": 1080,
+     "h": 1920,
+     "dur": 63.1,
+     "watch": "assets/media/mozone-clips/v3-watch.mp4?v=1796804685"
+    }
+   ],
+   "works": 8
+  },
+  {
+   "slug": "robot-arm",
+   "title": "6-axis robot arm",
+   "subtitle": "Industrial model in Blender",
+   "cat": "3d",
+   "year": 2026,
+   "summary": "โมเดลแขนกลอุตสาหกรรม 6 แกนแบบสมจริง ปั้นและจัดแสงใน Blender",
+   "summary_en": "A realistic six-axis industrial robot arm, modelled and lit in Blender.",
+   "tools": [
+    "Blender"
+   ],
+   "media": [
+    {
+     "type": "image",
+     "src": "assets/media/robot-arm/i0.jpg?v=1796065489",
+     "w": 1280,
+     "h": 720
+    },
+    {
+     "type": "image",
+     "src": "assets/media/robot-arm/i1.jpg?v=1796065489",
+     "w": 1280,
+     "h": 720
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "mozone-web",
+   "title": "Mozone 9999 store",
+   "subtitle": "Website for a phone shop",
+   "cat": "web",
+   "year": 2026,
+   "summary": "เว็บร้านมือถือ ทำด้วย React, Express และ tRPC มีฐานข้อมูลสินค้า",
+   "summary_en": "A website for a phone shop, built with React, Express and tRPC on a product database.",
+   "tools": [
+    "React",
+    "Express",
+    "tRPC",
+    "Drizzle"
+   ],
+   "media": [
+    {
+     "type": "image",
+     "src": "assets/media/mozone-web/i0.jpg?v=1796804685",
+     "w": 2400,
+     "h": 1402
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "g7stars",
+   "title": "G7STARS",
+   "subtitle": "Stock app for a small business",
+   "cat": "web",
+   "year": 2026,
+   "summary": "เว็บแอปจัดการสต็อกสินค้า ย้ายระบบจาก Google Apps Script มาเป็น Supabase (Postgres + Edge Function) หน้าเว็บอยู่บน Netlify ล็อกอินด้วย Google เก็บรูปสินค้าและสำรองข้อมูลแยกกัน และส่งออกเป็น Google Sheets ได้",
+   "summary_en": "A stock-management web app. I moved it from Google Apps Script to Supabase (Postgres + Edge Functions), hosted the front end on Netlify, added Google sign-in, separate storage for product photos and backups, and export to Google Sheets.",
+   "tools": [
+    "Supabase",
+    "Postgres",
+    "Edge Functions",
+    "Netlify",
+    "Google Sign-In",
+    "Apps Script"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "g7stars architecture 2026 11 24 14 02 49",
+     "poster": "assets/media/g7stars/v50-poster.jpg?v=1796065489",
+     "preview": "assets/media/g7stars/v50-preview.mp4?v=1796799087",
+     "w": 1920,
+     "h": 1080,
+     "dur": 25.0,
+     "watch": "assets/media/g7stars/v50-watch.mp4?v=1796799090"
+    },
+    {
+     "type": "image",
+     "src": "assets/media/g7stars/i0.jpg?v=1796065492",
+     "w": 1920,
+     "h": 1080
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "riley-studio",
+   "title": "riley.dev studio",
+   "subtitle": "My own clip-making tool",
+   "cat": "web",
+   "year": 2026,
+   "summary": "แอปหลังบ้านที่ทำใช้เอง รวมคลัง asset หลายพันไฟล์ ค้นด้วยภาษาไทย แบ่งช็อตจากคลิปตัวอย่าง แล้วส่งงานต่อให้ AI ทำคลิป",
+   "summary_en": "The back-office app I built for myself: a library of thousands of assets searchable in Thai, shot detection for reference clips, and a hand-off to AI to make the clip.",
+   "tools": [
+    "Python",
+    "JavaScript",
+    "Three.js",
+    "ffmpeg",
+    "Claude Code"
+   ],
+   "media": [
+    {
+     "type": "image",
+     "src": "assets/media/riley-studio/i0.jpg?v=1796065493",
+     "w": 1440,
+     "h": 780
+    },
+    {
+     "type": "image",
+     "src": "assets/media/riley-studio/i1.jpg?v=1796065493",
+     "w": 1440,
+     "h": 780
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "galaxy-reel",
+   "title": "riley.dev galaxy reel",
+   "subtitle": "Motion showreel in 3D space",
+   "cat": "film",
+   "year": 2026,
+   "summary": "โชว์รีลแบบ motion ที่ใช้งานจริงของผมเป็นดาวเคราะห์ในกาแล็กซี เริ่มจากพิมพ์โค้ดใน VS Code แล้วกด Run ให้จอซูมออกไปสู่อวกาศ ดาวแต่ละดวงคือหมวดงาน ทำด้วย Three.js เรนเดอร์ 4K",
+   "summary_en": "A motion showreel that turns my real work into planets in a galaxy. It opens with code typed in VS Code, hits Run, and zooms out into space; each planet is a kind of work. Built with Three.js and rendered in 4K.",
+   "tools": [
+    "HyperFrames",
+    "Three.js",
+    "GSAP",
+    "Claude Code"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "riley.dev galaxy v4 4K",
+     "poster": "assets/media/galaxy-reel/v50-poster.jpg?v=1796801828",
+     "preview": "assets/media/galaxy-reel/v50-preview.mp4?v=1796801829",
+     "w": 3840,
+     "h": 2160,
+     "dur": 38.2,
+     "watch": "assets/media/galaxy-reel/v50-watch.mp4?v=1796799194"
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "space-station",
+   "title": "Ring space station",
+   "subtitle": "Hard-surface ship over Earth in Blender",
+   "cat": "3d",
+   "year": 2026,
+   "summary": "ยานอวกาศยาว 116 เมตร มีวงแหวนหมุน เครื่องยนต์ และแผงระบายความร้อน ปั้นด้วยสคริปต์ใน Blender ลอยเหนือโลก มีคลิปตอนก่อนเรนเดอร์ให้ดูวิธีทำด้วย",
+   "summary_en": "A 116-metre ship with rotating rings, engines and radiators, built with scripts in Blender and flying over Earth. Includes a before-render cut showing how it was made.",
+   "tools": [
+    "Blender",
+    "Python"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "สถานีอวกาศ โลก",
+     "poster": "assets/media/space-station/v50-poster.jpg?v=1796232686",
+     "preview": "assets/media/space-station/v50-preview.mp4?v=1796799065",
+     "w": 1080,
+     "h": 1920,
+     "dur": 19.5,
+     "watch": "assets/media/space-station/v50-watch.mp4?v=1796799074"
+    },
+    {
+     "type": "video",
+     "title": "สถานีอวกาศ โลก v4 หน้าจอBlender",
+     "poster": "assets/media/space-station/v51-poster.jpg?v=1796232695",
+     "preview": "assets/media/space-station/v51-preview.mp4?v=1796799076",
+     "w": 1080,
+     "h": 1920,
+     "dur": 20.5,
+     "watch": "assets/media/space-station/v51-watch.mp4?v=1796799086"
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "dyson-ring",
+   "title": "Dyson ring sun",
+   "subtitle": "Solar rings around a star, rendered in Cycles",
+   "cat": "3d",
+   "year": 2026,
+   "summary": "วงแหวนแผงโซลาร์เซลล์ 7 วงหมุนรอบดวงอาทิตย์ด้วยความเร็วต่างกัน กล้องโคจรรอบช้าๆ แผงทุกแผ่นมีเซลล์ บัสบาร์ และกรอบจริง เรนเดอร์ด้วย Cycles พร้อมคลิปเทียบก่อนและหลังเรนเดอร์",
+   "summary_en": "Seven rings of solar panels spinning around a sun at different speeds while the camera slowly orbits. Every panel has real cells, busbars and frames. Rendered in Cycles, with a before/after cut.",
+   "tools": [
+    "Blender",
+    "Python"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "วงแหวนดวงอาทิตย์ v4 cycles 16x9",
+     "poster": "assets/media/dyson-ring/v50-poster.jpg?v=1796800870",
+     "preview": "assets/media/dyson-ring/v50-preview.mp4?v=1796800872",
+     "w": 1920,
+     "h": 1080,
+     "dur": 12.0,
+     "watch": "assets/media/dyson-ring/v50-watch.mp4?v=1796800878"
+    },
+    {
+     "type": "video",
+     "title": "วงแหวนดวงอาทิตย์ v4 before after 16x9",
+     "poster": "assets/media/dyson-ring/v51-poster.jpg?v=1796800878",
+     "preview": "assets/media/dyson-ring/v51-preview.mp4?v=1796800881",
+     "w": 1920,
+     "h": 1080,
+     "dur": 12.0,
+     "watch": "assets/media/dyson-ring/v51-watch.mp4?v=1796800885"
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "ion-03",
+   "title": "ION-03 Cruiser",
+   "subtitle": "Spacecraft design, from CAD to render",
+   "cat": "3d",
+   "year": 2026,
+   "summary": "ยานขับเคลื่อนด้วยไอออนยาว 44 เมตร ออกแบบครบทั้งสายงาน: โมเดล 3D และชิ้นส่วนใน Fusion 360 แบบ 2D พร้อมขนาดใน GstarCAD จัดแสงและเรนเดอร์ใน Blender แล้วรวมเป็นบอร์ดนำเสนอใน Figma",
+   "summary_en": "A 44-metre ion-drive ship designed end to end: 3D model and parts in Fusion 360, a dimensioned 2D drawing in GstarCAD, lighting and render in Blender, and a presentation board in Figma.",
+   "tools": [
+    "Fusion 360",
+    "GstarCAD",
+    "Blender",
+    "Figma"
+   ],
+   "media": [
+    {
+     "type": "image",
+     "src": "assets/media/ion-03/i0.jpg?v=1796800886",
+     "w": 1920,
+     "h": 1080
+    },
+    {
+     "type": "image",
+     "src": "assets/media/ion-03/i1.jpg?v=1796800886",
+     "w": 2400,
+     "h": 2076
+    },
+    {
+     "type": "image",
+     "src": "assets/media/ion-03/i2.jpg?v=1796800886",
+     "w": 1155,
+     "h": 720
+    },
+    {
+     "type": "image",
+     "src": "assets/media/ion-03/i3.jpg?v=1796800886",
+     "w": 1920,
+     "h": 1200
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "sol-01",
+   "title": "SOL-01 solar station",
+   "subtitle": "Orbital power station, from blueprint to render",
+   "cat": "3d",
+   "year": 2026,
+   "summary": "สถานีพลังงานแสงอาทิตย์ในวงโคจร สูง 42.5 เมตร มีแผงโซลาร์ 4 ชุดและจานสื่อสาร สร้างตามพิมพ์เขียว ผ่าน Fusion 360, GstarCAD, Blender และ Figma",
+   "summary_en": "A 42.5-metre orbital solar power station with four solar arrays and a comms dish, built from a blueprint through Fusion 360, GstarCAD, Blender and Figma.",
+   "tools": [
+    "Fusion 360",
+    "GstarCAD",
+    "Blender",
+    "Figma"
+   ],
+   "media": [
+    {
+     "type": "image",
+     "src": "assets/media/sol-01/i0.jpg?v=1796800886",
+     "w": 1920,
+     "h": 1080
+    },
+    {
+     "type": "image",
+     "src": "assets/media/sol-01/i1.jpg?v=1796800886",
+     "w": 2400,
+     "h": 1976
+    },
+    {
+     "type": "image",
+     "src": "assets/media/sol-01/i2.jpg?v=1796800886",
+     "w": 1294,
+     "h": 720
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "rocket-staging",
+   "title": "Rocket staging",
+   "subtitle": "A rocket that sheds its fuel, over Earth",
+   "cat": "3d",
+   "year": 2026,
+   "summary": "จรวดที่ออกแบบเองทิ้งชิ้นส่วนเชื้อเพลิงทีละขั้นเหนือโลก ทั้งบูสเตอร์ข้าง ท่อนแรก ถังเชื้อเพลิง และฝาครอบ จนดาวเทียมกางแผงโซลาร์ สร้างด้วยสคริปต์ใน Blender มีช่วงก่อนเรนเดอร์",
+   "summary_en": "An original rocket dropping its parts stage by stage over Earth: side boosters, first stage, drop tanks and fairing, until the satellite unfolds its panels. Built with scripts in Blender, with a before-render intro.",
+   "tools": [
+    "Blender",
+    "Python"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "จรวดทิ้งเชื้อเพลิง",
+     "poster": "assets/media/rocket-staging/v50-poster.jpg?v=1796800887",
+     "preview": "assets/media/rocket-staging/v50-preview.mp4?v=1796800888",
+     "w": 1080,
+     "h": 1920,
+     "dur": 22.5,
+     "watch": "assets/media/rocket-staging/v50-watch.mp4?v=1796800893"
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "neon-city",
+   "title": "Neon city",
+   "subtitle": "An original cyberpunk city in Blender",
+   "cat": "3d",
+   "year": 2026,
+   "summary": "เมืองนีออนแนว cyberpunk ที่ออกแบบเองทั้งเมือง ไม่อิงเกมหรือหนังเรื่องไหน สร้างด้วยสคริปต์ใน Blender เปิดด้วยช่วงก่อนเรนเดอร์แล้วตัดเข้าภาพจริง พร้อมเสียงประกอบ",
+   "summary_en": "A neon cyberpunk city designed from scratch, not based on any game or film. Built with scripts in Blender, opening on a before-render pass that cuts to the final, with its own sound design.",
+   "tools": [
+    "Blender",
+    "Python",
+    "ffmpeg"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "เมืองไซเบอร์พังค์ 1080",
+     "poster": "assets/media/neon-city/v50-poster.jpg?v=1796800893",
+     "preview": "assets/media/neon-city/v50-preview.mp4?v=1796800895",
+     "w": 1080,
+     "h": 1920,
+     "dur": 22.5,
+     "watch": "assets/media/neon-city/v50-watch.mp4?v=1796800906"
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "milkman",
+   "title": "คนส่งนม",
+   "subtitle": "A 3D toon short with a twist",
+   "cat": "film",
+   "year": 2026,
+   "summary": "หนังสั้นแนวตั้ง 3D สไตล์การ์ตูนตัวกลม เรื่องคนส่งนมที่หักมุมตอนจบ พากย์ไทย ซับไทย ใช้ toon shader และเส้นขอบใน Blender เรื่องและตัวละครคิดเองทั้งหมด",
+   "summary_en": "A vertical 3D toon short about a milkman, with a twist at the end. Thai voice-over and captions, toon shading and outlines in Blender. Story and characters are all original.",
+   "tools": [
+    "Blender",
+    "ElevenLabs",
+    "ffmpeg",
+    "Claude Code"
+   ],
+   "media": [
+    {
+     "type": "video",
+     "title": "test 1",
+     "poster": "assets/media/milkman/v50-poster.jpg?v=1796800908",
+     "preview": "assets/media/milkman/v50-preview.mp4?v=1796800909",
+     "w": 1080,
+     "h": 1920,
+     "dur": 49.6,
+     "watch": "assets/media/milkman/v50-watch.mp4?v=1796800923"
+    }
+   ],
+   "works": 0
+  }
+ ]
+}
