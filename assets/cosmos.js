@@ -274,10 +274,10 @@ const ORB = (deg, r, h) => V(Math.cos(deg * Math.PI / 180) * r, h, Math.sin(deg 
 const KEYS = [
   ["#top",       V(-10, 7.2, 12.5),   V(0, -3.4, 0)],                         // หน้าแรก: กาแล็กซีเต็มจอ
   ["#interlude", ORB(150, 16, 3.5),   V(0, 0, 0), SUNBODY,      10,  5.2,  .6],   // ดวงอาทิตย์
-  ["#work",      ORB(185, 15, 2.2),   V(0, 0, 0), BODY.earth,   6,   -3.4,  .6],  // โลก + ดวงจันทร์
-  [".tally",     ORB(220, 15, 3),   V(0, 0, 0), BODY.uranus,  5.2,  2.9,  0],   // ดาวยูเรนัส
-  [".reveal",    ORB(255, 15, 2.5),   V(0, 0, 0), BODY.mercury, 4.6, -2.5,  .2],  // ดาวพุธ
-  ["#move",      ORB(285, 15, 3.5),     V(0, 0, 0), BODY.venus,   5.5,  3.0, -.4],  // ดาวศุกร์
+  ["#move",      ORB(185, 15, 2.2),     V(0, 0, 0), BODY.venus,   5.5,  3.0, -.4],  // ดาวศุกร์
+  ["#work",      ORB(220, 15, 3),   V(0, 0, 0), BODY.earth,   6,   -3.4,  .6],  // โลก + ดวงจันทร์
+  [".tally",     ORB(255, 15, 2.5),   V(0, 0, 0), BODY.uranus,  5.2,  2.9,  0],   // ดาวยูเรนัส
+  [".reveal",    ORB(285, 15, 3.5),   V(0, 0, 0), BODY.mercury, 4.6, -2.5,  .2],  // ดาวพุธ
   ["#clips",     ORB(315, 15, 2),     V(0, 0, 0), BODY.mars,    4.8, -2.8,  .8],  // ดาวอังคาร
   ["#craft",     ORB(350, 16, 3),     V(0, 0, 0), BODY.jupiter, 8,    4.6, -.6],  // ดาวพฤหัส
   ["#about",     ORB(25, 16, 4),      V(0, 0, 0), BODY.saturn,  7.5, -4.2,  .3],  // ดาวเสาร์
@@ -296,6 +296,12 @@ KEYS.forEach(([, c, look, P, d, side, up]) => {
 });
 { // ดวงจันทร์ลอยข้างโลก รับแสงทิศเดียวกัน
   const e = BODY.earth; BODY.moon.position.copy(e.position).add(V(1.9, .55, 1.2)); BODY.moon.userData.sun.value.copy(e.userData.sun.value);
+}
+// จอแนวตั้ง (มือถือ): ขยับพระอาทิตย์เข้ามาด้านบนกลางจอ ให้เห็นเต็มดวง
+function placeSun(){
+  const [, c, look, P, d, side, up] = KEYS.find(k => k[3] === SUNBODY), tall = innerWidth / innerHeight < .8;
+  const fwd = look.clone().sub(c).normalize(), right = fwd.clone().cross(UP).normalize(), upv = right.clone().cross(fwd);
+  P.position.copy(c).addScaledVector(fwd, d).addScaledVector(right, tall ? .8 : side).addScaledVector(upv, tall ? 3 : up);
 }
 const ANCH = KEYS.map(k => $(k[0]));
 // ส่วนที่ถูกตรึงจอ (pin) วัดจากกล่องที่ห่อไว้ ไม่งั้นตำแหน่งจะวิ่งตามการเลื่อน
@@ -337,10 +343,10 @@ window.cosmosWarp = () => warp = 1;
 const INFO = [
   {th: "กาแล็กซี", en: "The galaxy", sth: "หน้าแรก", sen: "Home", tex: null},
   {th: "ดวงอาทิตย์", en: "The Sun", sth: "เปิดตัว", sen: "Intro", tex: "sun.jpg", fth: "ใหญ่จนใส่โลกได้ราว 1.3 ล้านใบ", fen: "About 1.3 million Earths would fit inside"},
+  {th: "ดาวศุกร์", en: "Venus", sth: "ทำให้ขยับ", sen: "Make it move", tex: "venus.jpg", fth: "ร้อนที่สุดในระบบสุริยะ ราว 465°C", fen: "The hottest planet, about 465°C"},
   {th: "โลก", en: "Earth", sth: "ผลงาน", sen: "Work", tex: "earth.jpg", fth: "ดาวดวงเดียวที่รู้ว่ามีสิ่งมีชีวิต (และคนทำคลิป)", fen: "The only known home of life (and clip makers)"},
   {th: "ดาวยูเรนัส", en: "Uranus", sth: "ตัวเลข", sen: "Numbers", tex: "uranus.jpg", fth: "หมุนตะแคงข้าง แกนเอียงราว 98°", fen: "Spins on its side, tilted about 98°"},
   {th: "ดาวพุธ", en: "Mercury", sth: "แนะนำตัว", sen: "Hello", tex: "mercury.jpg", fth: "หนึ่งปีบนดาวพุธยาวแค่ 88 วัน", fen: "A year here lasts just 88 days"},
-  {th: "ดาวศุกร์", en: "Venus", sth: "ทำให้ขยับ", sen: "Make it move", tex: "venus.jpg", fth: "ร้อนที่สุดในระบบสุริยะ ราว 465°C", fen: "The hottest planet, about 465°C"},
   {th: "ดาวอังคาร", en: "Mars", sth: "คลิป", sen: "Clips", tex: "mars.jpg", fth: "มีภูเขาไฟโอลิมปัส สูงราว 22 กม.", fen: "Home of Olympus Mons, about 22 km tall"},
   {th: "ดาวพฤหัสบดี", en: "Jupiter", sth: "ที่ทำได้", sen: "What I do", tex: "jupiter.jpg", fth: "มวลมากกว่าดาวเคราะห์ดวงอื่นรวมกันราว 2.5 เท่า", fen: "About 2.5× the mass of all other planets combined"},
   {th: "ดาวเสาร์", en: "Saturn", sth: "เกี่ยวกับ", sen: "About", tex: "saturn.jpg", ring: true, fth: "เบากว่าน้ำ ถ้ามีอ่างใหญ่พอจะลอยได้", fen: "Less dense than water: it would float"},
@@ -496,7 +502,7 @@ function pointerUI(){
 document.addEventListener("riley:lang", () => tagFor && tag.classList.contains("on") && paintTag(tagFor, onScreen(tagFor) || {x: 0, y: 0, r: 0}));
 
 /* ---------- วนเรนเดอร์ ---------- */
-function resize(){ camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < .8 ? 70 : 55; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
+function resize(){ placeSun(); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < .8 ? 70 : 55; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
 addEventListener("resize", resize); resize();
 const clock = new THREE.Clock();
 let nextMeteor = 3, frames = 0;
