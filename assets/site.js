@@ -35,14 +35,15 @@ function relabel(){
   $$("[data-vt]").forEach(el => el.textContent = VT(CLIPS[+el.dataset.vt]));
   $$("[data-vt-m]").forEach(el => { const [s, i] = el.dataset.vtM.split(":"); el.textContent = VT(BY.get(s)?.media[+i]); });
   $$("[data-sum]").forEach(el => el.textContent = L(BY.get(el.dataset.sum), "summary") || "");
+  $$("[data-how]").forEach(el => { const [s, i] = el.dataset.how.split(":"); el.textContent = L(BY.get(s)?.stack?.[+i], "how") || ""; });
   $$("[data-tx]").forEach(el => el.textContent = tx(el.dataset.tx));
   $$(".proj-link span").forEach(el => el.textContent = tx("visit") + " ↗");
 }
 // ข้อความภาษาที่เลือก: ถ้ามีช่อง _en และเลือก EN ใช้ช่องนั้น ไม่มีก็ใช้ภาษาไทย
 const L = (o, k) => (LANG === "en" && o?.[k + "_en"]) || o?.[k];
 const TX = {
-  th: {all: (n, k) => `ทั้งหมด ${n} ชิ้น ในนี้คือ ${k} ชิ้นล่าสุด`, soon: "รูปและวิดีโอของงานนี้กำลังจะตามมา", copy: "คัดลอกลิงก์ผลงานนี้", visit: "เข้าเว็บเลย", files: "ไฟล์ Excel", copied: "คัดลอกแล้ว", img: "ภาพที่"},
-  en: {all: (n, k) => `${n} pieces in total; these are the latest ${k}.`, soon: "Photos and video of this project are on the way.", copy: "Copy link to this project", visit: "Visit website", files: "Excel files", copied: "Link copied", img: "image"}
+  th: {all: (n, k) => `ทั้งหมด ${n} ชิ้น ในนี้คือ ${k} ชิ้นล่าสุด`, soon: "รูปและวิดีโอของงานนี้กำลังจะตามมา", copy: "คัดลอกลิงก์ผลงานนี้", visit: "เข้าเว็บเลย", files: "ไฟล์ Excel", stack: "เครื่องมือที่ใช้", copied: "คัดลอกแล้ว", img: "ภาพที่"},
+  en: {all: (n, k) => `${n} pieces in total; these are the latest ${k}.`, soon: "Photos and video of this project are on the way.", copy: "Copy link to this project", visit: "Visit website", files: "Excel files", stack: "Tools I used", copied: "Link copied", img: "image"}
 };
 const tx = k => TX[LANG][k];
 
@@ -114,6 +115,8 @@ const SECTIONS = [["3d", "3D", "Models, scenes and renders made in Blender, Fusi
   ["data", "Data", "Real company numbers, cleaned up and turned into dashboards."],
   ["web", "Web & tools", "Websites and the back-office tools I build to work faster."]];
 const host = u => new URL(u).host.replace(/^www\./, "");
+// เครื่องมือที่ใช้ แยกตามชิ้นงานย่อย
+const stackHtml = p => (p.stack || []).length ? `<div class="proj-stack"><b data-tx="stack">${tx("stack")}</b><ul>${p.stack.map((s, i) => `<li><span>${esc(s.name)}</span><strong>${esc(s.tool)}</strong><em data-how="${esc(p.slug)}:${i}">${esc(L(s, "how"))}</em></li>`).join("")}</ul></div>` : "";
 const filesHtml = p => (p.files || []).length ? `<p class="proj-files"><b data-tx="files">${tx("files")}</b>${p.files.map(f => `<a href="${esc(f.src)}" download>${esc(f.name)} <small>${esc(f.mb)} MB</small> ↓</a>`).join("")}</p>` : "";
 function mediaTile(p, m, i){
   const ar = m.w && m.h ? `${m.w}/${m.h}` : "16/9", g = m.w && m.h ? (m.w / m.h).toFixed(3) : "1.778", vert = m.h > m.w ? " vert" : "";
@@ -138,7 +141,7 @@ function renderWork(){
           <h4 data-pt="${esc(p.slug)}">${esc(PT(p))}</h4><p class="proj-sub">${esc(p.subtitle || "")}</p>
           <p class="proj-sum" data-sum="${esc(p.slug)}">${esc(L(p, "summary") || "")}</p>
           ${(p.tools || []).length ? `<ul class="proj-tools">${p.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-          ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener"><b>${esc(host(p.link))}</b><span>${tx("visit")} ↗</span></a>` : ""}${filesHtml(p)}</div>
+          ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener"><b>${esc(host(p.link))}</b><span>${tx("visit")} ↗</span></a>` : ""}${stackHtml(p)}${filesHtml(p)}</div>
         <div class="proj-media${p.media.length > 5 ? " many" : ""}" style="--sum:${p.media.reduce((t, m) => t + (m.w && m.h ? m.w / m.h : 1.778), 0).toFixed(3)};--n:${p.media.length}">${p.media.length ? p.media.map((m, i) => mediaTile(p, m, i)).join("") : `<p class="proj-soon">${tx("soon")}</p>`}</div>
       </article>`).join("")}</div></section>`;
   }).join("");
@@ -310,7 +313,7 @@ function openCase(slug, from){
   openSheet(`<div class="cs-head"><p class="cs-cat">${esc(CAT[p.cat] || "")}, ${esc(p.year || "")}</p><h2 id="sheetTitle">${esc(PT(p))}</h2>
       <p class="cs-sub">${esc(p.subtitle || "")}</p><p class="cs-sum">${esc(L(p, "summary") || "")}</p>
       <div class="cs-tools">${(p.tools || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
-      ${p.link ? `<a class="btn solid cs-visit" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(tx("visit"))}</a> ` : ""}<button class="btn cs-share" data-share="${esc(p.slug)}">${esc(tx("copy"))}</button>${filesHtml(p)}</div>
+      ${p.link ? `<a class="btn solid cs-visit" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(tx("visit"))}</a> ` : ""}<button class="btn cs-share" data-share="${esc(p.slug)}">${esc(tx("copy"))}</button>${stackHtml(p)}${filesHtml(p)}</div>
     ${gal ? `<div class="cs-gal">${gal}</div>` : `<p class="cs-note">${esc(tx("soon"))}</p>`}${more}`, from);
   setWorkParam(slug);
 }

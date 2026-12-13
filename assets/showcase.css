@@ -103,3 +103,12 @@
   .proj-data .proj-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
   .proj-data .pm-m{--ar:4/3!important}
 }
+
+/* เครื่องมือที่ใช้ แยกตามบริษัท */
+.proj-stack{margin-top:16px!important;color:#C9CCF5;font-size:13px}
+.proj-stack > b{font-weight:600}
+.proj-stack ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px}
+.proj-stack li{border-top:1px solid rgba(170,178,255,.28);padding-top:9px;display:grid;gap:3px;align-content:start}
+.proj-stack li span{color:#9FA6FF;font-size:12px}
+.proj-stack li strong{color:#F2F3FF;font-size:15px;font-weight:650}
+.proj-stack li em{font-style:normal;color:var(--muted);line-height:1.5}

@@ -640,10 +640,11 @@
    "summary_en": "Real financials of NVIDIA, Apple, Amazon and Tesla, taken from their 10-K filings with the SEC. I cut more than 100,000 raw rows down to one clean table per company, then built dashboards that show where each one really makes its money. The Excel files hold both the raw and the clean data.",
    "tools": [
     "Excel",
-    "SQL",
-    "SEC EDGAR",
-    "Data cleaning",
-    "Dashboard design"
+    "SQL (SQLite)",
+    "DAX",
+    "Tableau calculated fields",
+    "HTML",
+    "SEC EDGAR data"
    ],
    "files": [
     {
@@ -693,7 +694,33 @@
      "h": 1308
     }
    ],
-   "works": 0
+   "works": 0,
+   "stack": [
+    {
+     "name": "NVIDIA",
+     "tool": "Power BI data model + DAX",
+     "how": "โมเดลแบบ star schema และสูตร DAX แสดงผลเป็นต้นแบบ HTML",
+     "how_en": "Star schema and DAX measures, shown as an HTML prototype"
+    },
+    {
+     "name": "Apple",
+     "tool": "Tableau calculated fields",
+     "how": "เขียน calculated fields สำหรับ Tableau แสดงผลเป็นต้นแบบ HTML",
+     "how_en": "Calculated fields written for Tableau, shown as an HTML prototype"
+    },
+    {
+     "name": "Amazon",
+     "tool": "SQL (SQLite)",
+     "how": "ใช้ SQL query หาตัวเลขทั้งหมด แสดงผลด้วย HTML",
+     "how_en": "Every number comes from SQL queries, shown in HTML"
+    },
+    {
+     "name": "Tesla",
+     "tool": "Excel",
+     "how": "ใช้สูตรและกราฟใน Excel ทั้งใบ",
+     "how_en": "Formulas and charts, built fully in Excel"
+    }
+   ]
   }
  ]
 }
