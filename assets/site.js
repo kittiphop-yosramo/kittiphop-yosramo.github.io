@@ -110,10 +110,10 @@ function cover(p){
 }
 // ตอนผลงาน: แยกเป็นหัวข้อตามประเภท ทุกผลงานโชว์รูปและคลิปทั้งหมดในหน้าเลย ไม่ต้องกดเข้าไปดู
 const SECTIONS = [["data", "Data", "Real company numbers, cleaned up and turned into dashboards."],
+  ["web", "Web & tools", "Websites and the back-office tools I build to work faster."],
   ["3d", "3D", "Models, scenes and renders made in Blender, Fusion 360 and CAD."],
   ["film", "Clips & film", "Vertical series, short films, shop clips and showreels, from script to final cut."],
-  ["motion", "Motion", "Showreels, one-shot films and scroll-driven story pages."],
-  ["web", "Web & tools", "Websites and the back-office tools I build to work faster."]];
+  ["motion", "Motion", "Showreels, one-shot films and scroll-driven story pages."]];
 const host = u => new URL(u).host.replace(/^www\./, "");
 // เครื่องมือที่ใช้ แยกตามชิ้นงานย่อย
 const stackHtml = p => (p.stack || []).length ? `<div class="proj-stack"><b data-tx="stack">${tx("stack")}</b><ul>${p.stack.map((s, i) => `<li><span>${esc(s.name)}</span><strong>${esc(s.tool)}</strong><em data-how="${esc(p.slug)}:${i}">${esc(L(s, "how"))}</em></li>`).join("")}</ul></div>` : "";

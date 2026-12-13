@@ -10,9 +10,11 @@
     "my own tools"
   ],
   "intro": "ผมทำคลิปแนวตั้ง หนังสั้น และงาน 3D ตั้งแต่เขียนเรื่องจนเรนเดอร์ออกมา แล้วสร้างเครื่องมือหลังบ้านไว้ใช้เองให้ทุกอย่างเร็วขึ้น",
-  "about_title": "About My Work",
+  "about_title": "About Me",
   "about": [
-    "I usually start with a question or something that slows me down. When my video files became hard to find, I built a tool to search them in Thai. When I wanted to know where Amazon’s revenue came from, I used SQL to break it down by business and region. That’s how I like to learn. I pick something I’m curious about and build a project around it."
+    "ผมชื่อน้ำแข็งครับ ผมเป็นคนชอบถาม เวลาเจออะไรที่ไม่เข้าใจ ผมจะอยากรู้ว่ามันทำงานยังไง แล้วถ้าผมลองทำเองจะออกมาเป็นแบบไหน หลายอย่างที่ผมทำได้ตอนนี้ก็เริ่มจากแบบนี้ครับ ลองทำก่อน พอติดก็ค่อยไปหา ไปถาม แล้วกลับมาลองใหม่ ผมชอบตอนที่เรื่องที่เคยงงเริ่มเข้าใจขึ้นมา แล้วเราเอาสิ่งที่เพิ่งรู้ไปใช้กับงานต่อได้จริง",
+    "ผมสนใจหลายอย่างครับ บางช่วงผมทำคลิปกับงาน 3D บางช่วงผมอยากลองทำเว็บหรือหยิบข้อมูลมาวิเคราะห์ อย่างตอนทำคลิปเยอะ ๆ จนหาไฟล์ไม่เจอ ผมก็ลองทำเครื่องมือค้นหาไฟล์ไว้ใช้เอง พอได้ทำเว็บให้ G7STARS ผมก็ต้องคิดอีกแบบว่า ถ้าผมเป็นคนส่งใบเบิก ผมอยากกรอกอะไรให้น้อยลง แล้วถ้าผมเป็นคนรับใบเบิก ผมต้องเห็นข้อมูลอะไรถึงจะทำงานต่อได้ ผมชอบที่แต่ละงานให้ผมได้ลองคิดจากมุมที่ไม่เคยคิดมาก่อน",
+    "ต่อจากนี้ผมอยากเรียนรู้จากคนที่มีวิธีคิดและวิธีทำงานต่างจากผมครับ ที่ผ่านมาผมเริ่มหลายอย่างจากการลองเอง ตอนนี้ผมอยากออกไปเจอโจทย์ที่ใหญ่ขึ้น ได้ฟังว่าคนอื่นมองปัญหาเดียวกันยังไง แล้วลองเอามุมของเขามาปรับกับวิธีทำงานของตัวเอง ผมอยากเก่งขึ้นทั้งเรื่องเลือกว่าจะเริ่มแก้จากตรงไหน และทำสิ่งที่คิดไว้ออกมาให้คนอื่นใช้ได้จริงครับ"
   ],
   "toolbox": [
     "Claude Code",
@@ -93,6 +95,8 @@
   },
   "intro_en": "I make vertical clips, short films and 3D work, from the first line of the story to the final render, and I build my own back-office tools to make all of it faster.",
   "about_en": [
-    "I usually start with a question or something that slows me down. When my video files became hard to find, I built a tool to search them in Thai. When I wanted to know where Amazon’s revenue came from, I used SQL to break it down by business and region. That’s how I like to learn. I pick something I’m curious about and build a project around it."
+    "I’m Namkang, and I ask a lot of questions. When I come across something I don’t understand, I want to know how it works, and what would happen if I tried making it myself. Much of what I can do now started that way. I try first. When I get stuck, I look things up, ask someone, and try again. I like the moment when something confusing starts to make sense, and I can use what I just learned in my next piece of work.",
+    "I’m interested in many things. Sometimes I make clips and 3D work. Other times I want to build a website or dig into some data. When I had made so many clips that I couldn’t find my files, I built a search tool for myself. Making the web app for G7STARS made me think differently. If I were the one sending a requisition, what would I rather not have to fill in? If I were the one receiving it, what would I need to see to get on with the job? I like that each project lets me think from a side I hadn’t considered before.",
+    "From here, I want to learn from people who think and work differently from me. So far, I’ve started most things by trying them on my own. Now I want to take on bigger problems, hear how other people see the same problem, and bring their views into the way I work. I want to get better at choosing where to start, and at turning my ideas into things other people can really use."
   ]
 }
