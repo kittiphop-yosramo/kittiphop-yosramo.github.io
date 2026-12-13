@@ -19,7 +19,10 @@
 .proj-sum{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:8px!important}
 .proj-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px!important;padding:0;list-style:none}
 .proj-tools li{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid rgba(170,178,255,.22);color:#C9CCF5;background:rgba(10,12,32,.5)}
-.proj-link{display:inline-block;margin-top:10px!important;font-size:13px;color:#C9CCF5;text-decoration:underline;text-underline-offset:3px}
+.proj-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px!important;padding:12px 16px;min-height:44px;border-radius:12px;background:#EEF0FF;color:#0A0B1C;font-size:14.5px;text-decoration:none;transition:background .2s}
+.proj-link b{font-weight:650}
+.proj-link:hover{background:#fff}
+.proj-link:focus-visible{outline:2px solid #9FA6FF;outline-offset:2px}
 .proj-soon{color:var(--muted);font-size:14px}
 
 /* รูปและคลิปของงาน: สูงเท่ากัน กว้างตามสัดส่วนจริง */
@@ -49,4 +52,18 @@
   .pm-m.vert{height:240px}
   .pm-m:only-child{width:auto;height:190px}
   .pm-m.vert:only-child{height:280px}
+}
+
+/* ชื่อเต็มสองคำ (ยาวกว่าชื่อเดิม) */
+.hero-name{text-transform:none;font-size:clamp(58px,10.5vw,164px);line-height:.95}
+.hn-w{display:block;white-space:nowrap}
+.wm-big{font-size:clamp(34px,9.6vw,170px);white-space:nowrap}
+.foot-word{font-size:clamp(28px,8.2vw,150px)}
+@media (min-width:901px){
+  .hero-name{font-size:clamp(84px,9.4vw,168px)}
+  .hn-w{display:inline-block}
+}
+@media (max-width:900px){
+  .hero-cta{flex-wrap:wrap}
+  .hero-cta .btn{white-space:nowrap}
 }

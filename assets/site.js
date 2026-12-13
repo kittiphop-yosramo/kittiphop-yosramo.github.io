@@ -35,12 +35,13 @@ function relabel(){
   $$("[data-vt]").forEach(el => el.textContent = VT(CLIPS[+el.dataset.vt]));
   $$("[data-vt-m]").forEach(el => { const [s, i] = el.dataset.vtM.split(":"); el.textContent = VT(BY.get(s)?.media[+i]); });
   $$("[data-sum]").forEach(el => el.textContent = L(BY.get(el.dataset.sum), "summary") || "");
+  $$(".proj-link span").forEach(el => el.textContent = tx("visit") + " ↗");
 }
 // ข้อความภาษาที่เลือก: ถ้ามีช่อง _en และเลือก EN ใช้ช่องนั้น ไม่มีก็ใช้ภาษาไทย
 const L = (o, k) => (LANG === "en" && o?.[k + "_en"]) || o?.[k];
 const TX = {
-  th: {all: (n, k) => `ทั้งหมด ${n} ชิ้น ในนี้คือ ${k} ชิ้นล่าสุด`, soon: "รูปและวิดีโอของงานนี้กำลังจะตามมา", copy: "คัดลอกลิงก์ผลงานนี้", visit: "เปิดดูหน้าเว็บนี้", copied: "คัดลอกแล้ว", img: "ภาพที่"},
-  en: {all: (n, k) => `${n} pieces in total; these are the latest ${k}.`, soon: "Photos and video of this project are on the way.", copy: "Copy link to this project", visit: "Open this page", copied: "Link copied", img: "image"}
+  th: {all: (n, k) => `ทั้งหมด ${n} ชิ้น ในนี้คือ ${k} ชิ้นล่าสุด`, soon: "รูปและวิดีโอของงานนี้กำลังจะตามมา", copy: "คัดลอกลิงก์ผลงานนี้", visit: "เข้าเว็บเลย", copied: "คัดลอกแล้ว", img: "ภาพที่"},
+  en: {all: (n, k) => `${n} pieces in total; these are the latest ${k}.`, soon: "Photos and video of this project are on the way.", copy: "Copy link to this project", visit: "Visit website", copied: "Link copied", img: "image"}
 };
 const tx = k => TX[LANG][k];
 
@@ -70,8 +71,9 @@ function runLoader(){
 
 /* ---------------- hero ---------------- */
 function splitName(){
-  const el = $("[data-name]"); const txt = C.name || "Riley";
-  el.innerHTML = [...txt].map((ch, i) => `<span class="ch" style="transition-delay:${i * 45}ms">${esc(ch)}</span>`).join("");
+  const el = $("[data-name]"); const txt = C.name || "Riley"; let i = 0;
+  // ชื่อหลายคำ: คำละบรรทัด
+  el.innerHTML = txt.split(" ").map(w => `<span class="hn-w">${[...w].map(ch => `<span class="ch" style="transition-delay:${i++ * 45}ms">${esc(ch)}</span>`).join("")}</span>`).join(" ");
   el.setAttribute("aria-label", txt);
 }
 function rotateRoles(){
@@ -109,12 +111,16 @@ const SECTIONS = [["3d", "3D", "Models, scenes and renders made in Blender, Fusi
   ["film", "Clips & film", "Vertical series, short films, shop clips and showreels, from script to final cut."],
   ["motion", "Motion", "Showreels, one-shot films and scroll-driven story pages."],
   ["web", "Web & tools", "Websites and the back-office tools I build to work faster."]];
+const host = u => new URL(u).host.replace(/^www\./, "");
 function mediaTile(p, m, i){
   const ar = m.w && m.h ? `${m.w}/${m.h}` : "16/9", g = m.w && m.h ? (m.w / m.h).toFixed(3) : "1.778", vert = m.h > m.w ? " vert" : "";
   if(m.type === "video") return `<button class="pm-m${vert}" style="--ar:${ar};--g:${g}" data-slug="${esc(p.slug)}" data-mi="${i}" aria-label="Play ${esc(VT(m))}">
       <img loading="lazy" src="${esc(m.poster)}" alt=""><video muted loop playsinline preload="none" data-src="${esc(m.preview)}"></video>
       <span class="pm-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>
       <span class="pm-cap" data-vt-m="${esc(p.slug)}:${i}">${esc(VT(m))}</span></button>`;
+  // งานที่มีเว็บจริง: กดรูปแล้วไปเว็บเลย
+  if(p.link) return `<a class="pm-m img${vert}" style="--ar:${ar};--g:${g}" href="${esc(p.link)}" target="_blank" rel="noopener" aria-label="${esc(PT(p))} ${esc(host(p.link))}">
+      <img loading="lazy" src="${esc(m.src)}" alt=""></a>`;
   return `<button class="pm-m img${vert}" style="--ar:${ar};--g:${g}" data-slug="${esc(p.slug)}" data-mi="${i}" aria-label="${esc(PT(p))} ${tx("img")} ${i + 1}">
       <img loading="lazy" src="${esc(m.src)}" alt=""></button>`;
 }
@@ -129,7 +135,7 @@ function renderWork(){
           <h4 data-pt="${esc(p.slug)}">${esc(PT(p))}</h4><p class="proj-sub">${esc(p.subtitle || "")}</p>
           <p class="proj-sum" data-sum="${esc(p.slug)}">${esc(L(p, "summary") || "")}</p>
           ${(p.tools || []).length ? `<ul class="proj-tools">${p.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-          ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener">${tx("visit")} ↗</a>` : ""}</div>
+          ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener"><b>${esc(host(p.link))}</b><span>${tx("visit")} ↗</span></a>` : ""}</div>
         <div class="proj-media" style="--sum:${p.media.reduce((t, m) => t + (m.w && m.h ? m.w / m.h : 1.778), 0).toFixed(3)};--n:${p.media.length}">${p.media.length ? p.media.map((m, i) => mediaTile(p, m, i)).join("") : `<p class="proj-soon">${tx("soon")}</p>`}</div>
       </article>`).join("")}</div></section>`;
   }).join("");
@@ -380,9 +386,9 @@ async function cardTexture(THREE){
   if(img.naturalWidth){ const s = Math.max(pw / img.naturalWidth, ph / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
     g.filter = "grayscale(1) contrast(1.08)"; g.drawImage(img, px + (pw - iw) / 2, py + (ph - ih) * .18, iw, ih); g.filter = "none"; }
   g.restore();
-  g.fillStyle = "#EDE8E2"; g.font = 'italic 190px "Instrument", Georgia, serif'; g.fillText(C.name || "Riley", 68, 1200);
+  g.fillStyle = "#EDE8E2"; let fs = 190; do{ g.font = `italic ${fs}px "Instrument", Georgia, serif`; fs -= 4; }while(g.measureText(C.name || "Riley").width > 880 && fs > 40); g.fillText(C.name || "Riley", 68, 1180);
   g.fillStyle = "#A9A2AD"; g.font = '400 44px "Plex", sans-serif'; g.fillText("Clips, film & 3D worlds", 76, 1280);
-  g.fillStyle = "#C7B3FF"; g.font = 'italic 56px "Instrument", Georgia, serif'; g.fillText("riley.dev", 76, 1378);
+  g.fillStyle = "#C7B3FF"; g.font = 'italic 56px "Instrument", Georgia, serif'; g.fillText("Portfolio", 76, 1378);
   g.fillStyle = "#FF4D4D"; g.beginPath(); g.arc(930, 1360, 16, 0, 6.283); g.fill();
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
@@ -452,7 +458,7 @@ async function lanyard(){
     [C, D] = await Promise.all([fetch("content.json", {cache:"no-cache"}).then(r => r.json()), fetch("data/projects.json", {cache:"no-cache"}).then(r => r.json())]);
   }catch(e){ console.error("โหลดข้อมูลพอร์ตไม่ได้", e); }
   BY = new Map((D.projects || []).map(p => [p.slug, p]));
-  document.title = `${C.name || "Riley"} · ${C.site || "riley.dev"}`;
+  document.title = C.site || C.name || "Riley";
   splitName(); $("#intro").textContent = L(C, "intro") || "";
   renderWork(); renderTally(); renderReel(); renderToolbox(); renderCraft(); bindCraft(); renderAbout(); renderContact(); autoplay();
   navSpy(); themeToggle(); langToggle(); timecode(); stars();
