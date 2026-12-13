@@ -279,9 +279,63 @@
     },
     {
      "type": "image",
-     "src": "assets/media/g7stars/i0.jpg?v=1796065492",
-     "w": 1920,
-     "h": 1080
+     "src": "assets/media/g7stars/i0.jpg?v=1797169613",
+     "w": 2400,
+     "h": 1500
+    },
+    {
+     "type": "image",
+     "src": "assets/media/g7stars/i1.jpg?v=1797169613",
+     "w": 2400,
+     "h": 1500
+    },
+    {
+     "type": "image",
+     "src": "assets/media/g7stars/i2.jpg?v=1797169613",
+     "w": 2400,
+     "h": 1500
+    },
+    {
+     "type": "image",
+     "src": "assets/media/g7stars/i3.jpg?v=1797169614",
+     "w": 2400,
+     "h": 1500
+    },
+    {
+     "type": "image",
+     "src": "assets/media/g7stars/i4.jpg?v=1797169614",
+     "w": 2400,
+     "h": 1500
+    },
+    {
+     "type": "image",
+     "src": "assets/media/g7stars/i5.jpg?v=1797169614",
+     "w": 2400,
+     "h": 1500
+    },
+    {
+     "type": "image",
+     "src": "assets/media/g7stars/i6.jpg?v=1797169614",
+     "w": 2400,
+     "h": 1500
+    },
+    {
+     "type": "image",
+     "src": "assets/media/g7stars/i7.jpg?v=1797169614",
+     "w": 2400,
+     "h": 1500
+    },
+    {
+     "type": "image",
+     "src": "assets/media/g7stars/i8.jpg?v=1797169614",
+     "w": 2400,
+     "h": 1500
+    },
+    {
+     "type": "image",
+     "src": "assets/media/g7stars/i9.jpg?v=1797169615",
+     "w": 2400,
+     "h": 1500
     }
    ],
    "works": 0

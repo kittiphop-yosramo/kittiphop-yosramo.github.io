@@ -67,3 +67,24 @@
   .hero-cta{flex-wrap:wrap}
   .hero-cta .btn{white-space:nowrap}
 }
+
+/* งานที่มีรูปเกิน 5: รูปแรกใหญ่เต็มการ์ด ที่เหลือแถวละ 3 วิดีโออยู่ท้าย (มือถือยังปัดซ้ายขวา) */
+.proj-media.many .pm-m:not(.img){order:1}
+@media (min-width:901px){
+  .proj-media.many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+  .proj-media.many .pm-m.img:nth-child(1 of .img){grid-column:1/-1}
+  .proj-media.many .pm-m:not(.img){--ar:1204/752!important}
+}
+
+/* หน้ารายละเอียด: รูปไม่ถูกยืดบนจอแคบ */
+.cs-gal figure img{height:auto!important}
+
+/* งานที่มีสื่อเกิน 8 (จัดไว้พอดี 10 รูป + 1 คลิป): การ์ดเต็มความกว้าง รูปแรกใหญ่ ข้างขวา 6 รูป แถวล่าง 4 ชิ้น */
+@media (min-width:901px){
+  .wsec-grid{grid-auto-flow:dense}
+  .proj-wide{grid-column:1/-1}
+  .proj-wide .proj-media.many{grid-template-columns:repeat(20,minmax(0,1fr))}
+  .proj-wide .proj-media.many .pm-m{--ar:8/5!important;grid-column:span 5}
+  .proj-wide .proj-media.many .pm-m.img:nth-child(-n+7 of .img){grid-column:span 4}
+  .proj-wide .proj-media.many .pm-m.img:nth-child(1 of .img){grid-column:1/13;grid-row:1/4}
+}

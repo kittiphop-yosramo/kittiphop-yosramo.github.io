@@ -130,13 +130,13 @@ function renderWork(){
   grid.innerHTML = SECTIONS.map(([cat, name, blurb]) => {
     const list = order.filter(p => p.cat === cat); if(!list.length) return "";
     return `<section class="wsec" id="w-${cat}" data-cat="${cat}"><header class="wsec-h"><h3>${esc(name)}</h3><span>${list.length} ${list.length === 1 ? "project" : "projects"}</span><p>${esc(blurb)}</p></header><div class="wsec-grid">
-      ${list.map(p => `<article class="proj" data-slug="${esc(p.slug)}">
+      ${list.map(p => `<article class="proj${p.media.length > 8 ? " proj-wide" : ""}" data-slug="${esc(p.slug)}">
         <div class="proj-info"><p class="proj-k">${esc(CAT[p.cat] || "")} · ${esc(p.year || "")}</p>
           <h4 data-pt="${esc(p.slug)}">${esc(PT(p))}</h4><p class="proj-sub">${esc(p.subtitle || "")}</p>
           <p class="proj-sum" data-sum="${esc(p.slug)}">${esc(L(p, "summary") || "")}</p>
           ${(p.tools || []).length ? `<ul class="proj-tools">${p.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
           ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener"><b>${esc(host(p.link))}</b><span>${tx("visit")} ↗</span></a>` : ""}</div>
-        <div class="proj-media" style="--sum:${p.media.reduce((t, m) => t + (m.w && m.h ? m.w / m.h : 1.778), 0).toFixed(3)};--n:${p.media.length}">${p.media.length ? p.media.map((m, i) => mediaTile(p, m, i)).join("") : `<p class="proj-soon">${tx("soon")}</p>`}</div>
+        <div class="proj-media${p.media.length > 5 ? " many" : ""}" style="--sum:${p.media.reduce((t, m) => t + (m.w && m.h ? m.w / m.h : 1.778), 0).toFixed(3)};--n:${p.media.length}">${p.media.length ? p.media.map((m, i) => mediaTile(p, m, i)).join("") : `<p class="proj-soon">${tx("soon")}</p>`}</div>
       </article>`).join("")}</div></section>`;
   }).join("");
   grid.addEventListener("click", e => {
