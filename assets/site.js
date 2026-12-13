@@ -4,7 +4,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-const CAT = {film:"Clips & film", motion:"Motion", "3d":"3D", web:"Web & tools"};
+const CAT = {film:"Clips & film", motion:"Motion", "3d":"3D", web:"Web & tools", data:"Data"};
 const ORDER = [["galaxy-reel","wide"],["space-station",""],
                ["rocket-staging",""],["dyson-ring","wide"],
                ["neon-city",""],["milkman",""],
@@ -12,7 +12,7 @@ const ORDER = [["galaxy-reel","wide"],["space-station",""],
                ["sol-01",""],["robot-arm",""],
                ["3d-reenactment","wide"],
                ["mozone-web",""],["order-2am",""],["g7stars",""],
-               ["mozone-clips","wide"],["riley-studio",""]];
+               ["mozone-clips","wide"],["riley-studio",""],["dashboard",""]];
 let C = {}, D = {projects:[], stats:{}}, BY = new Map();
 // เปิดเว็บครั้งแรกเป็นภาษาอังกฤษเสมอ ผู้ชมกดปุ่ม TH เพื่อเปลี่ยนได้ (จำค่าที่เลือกไว้)
 let LANG = "en"; try{ LANG = localStorage.getItem("riley-lang") === "th" ? "th" : "en"; }catch(e){}
@@ -35,13 +35,14 @@ function relabel(){
   $$("[data-vt]").forEach(el => el.textContent = VT(CLIPS[+el.dataset.vt]));
   $$("[data-vt-m]").forEach(el => { const [s, i] = el.dataset.vtM.split(":"); el.textContent = VT(BY.get(s)?.media[+i]); });
   $$("[data-sum]").forEach(el => el.textContent = L(BY.get(el.dataset.sum), "summary") || "");
+  $$("[data-tx]").forEach(el => el.textContent = tx(el.dataset.tx));
   $$(".proj-link span").forEach(el => el.textContent = tx("visit") + " ↗");
 }
 // ข้อความภาษาที่เลือก: ถ้ามีช่อง _en และเลือก EN ใช้ช่องนั้น ไม่มีก็ใช้ภาษาไทย
 const L = (o, k) => (LANG === "en" && o?.[k + "_en"]) || o?.[k];
 const TX = {
-  th: {all: (n, k) => `ทั้งหมด ${n} ชิ้น ในนี้คือ ${k} ชิ้นล่าสุด`, soon: "รูปและวิดีโอของงานนี้กำลังจะตามมา", copy: "คัดลอกลิงก์ผลงานนี้", visit: "เข้าเว็บเลย", copied: "คัดลอกแล้ว", img: "ภาพที่"},
-  en: {all: (n, k) => `${n} pieces in total; these are the latest ${k}.`, soon: "Photos and video of this project are on the way.", copy: "Copy link to this project", visit: "Visit website", copied: "Link copied", img: "image"}
+  th: {all: (n, k) => `ทั้งหมด ${n} ชิ้น ในนี้คือ ${k} ชิ้นล่าสุด`, soon: "รูปและวิดีโอของงานนี้กำลังจะตามมา", copy: "คัดลอกลิงก์ผลงานนี้", visit: "เข้าเว็บเลย", files: "ไฟล์ Excel", copied: "คัดลอกแล้ว", img: "ภาพที่"},
+  en: {all: (n, k) => `${n} pieces in total; these are the latest ${k}.`, soon: "Photos and video of this project are on the way.", copy: "Copy link to this project", visit: "Visit website", files: "Excel files", copied: "Link copied", img: "image"}
 };
 const tx = k => TX[LANG][k];
 
@@ -110,8 +111,10 @@ function cover(p){
 const SECTIONS = [["3d", "3D", "Models, scenes and renders made in Blender, Fusion 360 and CAD."],
   ["film", "Clips & film", "Vertical series, short films, shop clips and showreels, from script to final cut."],
   ["motion", "Motion", "Showreels, one-shot films and scroll-driven story pages."],
+  ["data", "Data", "Real company numbers, cleaned up and turned into dashboards."],
   ["web", "Web & tools", "Websites and the back-office tools I build to work faster."]];
 const host = u => new URL(u).host.replace(/^www\./, "");
+const filesHtml = p => (p.files || []).length ? `<p class="proj-files"><b data-tx="files">${tx("files")}</b>${p.files.map(f => `<a href="${esc(f.src)}" download>${esc(f.name)} <small>${esc(f.mb)} MB</small> ↓</a>`).join("")}</p>` : "";
 function mediaTile(p, m, i){
   const ar = m.w && m.h ? `${m.w}/${m.h}` : "16/9", g = m.w && m.h ? (m.w / m.h).toFixed(3) : "1.778", vert = m.h > m.w ? " vert" : "";
   if(m.type === "video") return `<button class="pm-m${vert}" style="--ar:${ar};--g:${g}" data-slug="${esc(p.slug)}" data-mi="${i}" aria-label="Play ${esc(VT(m))}">
@@ -130,12 +133,12 @@ function renderWork(){
   grid.innerHTML = SECTIONS.map(([cat, name, blurb]) => {
     const list = order.filter(p => p.cat === cat); if(!list.length) return "";
     return `<section class="wsec" id="w-${cat}" data-cat="${cat}"><header class="wsec-h"><h3>${esc(name)}</h3><span>${list.length} ${list.length === 1 ? "project" : "projects"}</span><p>${esc(blurb)}</p></header><div class="wsec-grid">
-      ${list.map(p => `<article class="proj${p.media.length > 8 ? " proj-wide" : ""}" data-slug="${esc(p.slug)}">
+      ${list.map(p => `<article class="proj${p.media.length > 8 ? " proj-wide" : ""}${p.cat === "data" ? " proj-data" : ""}" data-slug="${esc(p.slug)}">
         <div class="proj-info"><p class="proj-k">${esc(CAT[p.cat] || "")} · ${esc(p.year || "")}</p>
           <h4 data-pt="${esc(p.slug)}">${esc(PT(p))}</h4><p class="proj-sub">${esc(p.subtitle || "")}</p>
           <p class="proj-sum" data-sum="${esc(p.slug)}">${esc(L(p, "summary") || "")}</p>
           ${(p.tools || []).length ? `<ul class="proj-tools">${p.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-          ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener"><b>${esc(host(p.link))}</b><span>${tx("visit")} ↗</span></a>` : ""}</div>
+          ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener"><b>${esc(host(p.link))}</b><span>${tx("visit")} ↗</span></a>` : ""}${filesHtml(p)}</div>
         <div class="proj-media${p.media.length > 5 ? " many" : ""}" style="--sum:${p.media.reduce((t, m) => t + (m.w && m.h ? m.w / m.h : 1.778), 0).toFixed(3)};--n:${p.media.length}">${p.media.length ? p.media.map((m, i) => mediaTile(p, m, i)).join("") : `<p class="proj-soon">${tx("soon")}</p>`}</div>
       </article>`).join("")}</div></section>`;
   }).join("");
@@ -307,7 +310,7 @@ function openCase(slug, from){
   openSheet(`<div class="cs-head"><p class="cs-cat">${esc(CAT[p.cat] || "")}, ${esc(p.year || "")}</p><h2 id="sheetTitle">${esc(PT(p))}</h2>
       <p class="cs-sub">${esc(p.subtitle || "")}</p><p class="cs-sum">${esc(L(p, "summary") || "")}</p>
       <div class="cs-tools">${(p.tools || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
-      ${p.link ? `<a class="btn solid cs-visit" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(tx("visit"))}</a> ` : ""}<button class="btn cs-share" data-share="${esc(p.slug)}">${esc(tx("copy"))}</button></div>
+      ${p.link ? `<a class="btn solid cs-visit" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(tx("visit"))}</a> ` : ""}<button class="btn cs-share" data-share="${esc(p.slug)}">${esc(tx("copy"))}</button>${filesHtml(p)}</div>
     ${gal ? `<div class="cs-gal">${gal}</div>` : `<p class="cs-note">${esc(tx("soon"))}</p>`}${more}`, from);
   setWorkParam(slug);
 }

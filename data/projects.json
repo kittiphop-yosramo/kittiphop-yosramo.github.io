@@ -5,7 +5,7 @@
   "channels": 6,
   "games": 0,
   "library": 4734,
-  "projects": 16
+  "projects": 17
  },
  "projects": [
   {
@@ -626,6 +626,71 @@
      "h": 1920,
      "dur": 49.6,
      "watch": "assets/media/milkman/v50-watch.mp4?v=1796800923"
+    }
+   ],
+   "works": 0
+  },
+  {
+   "slug": "dashboard",
+   "title": "Dashboard",
+   "subtitle": "From raw SEC filings to finished dashboards",
+   "cat": "data",
+   "year": 2026,
+   "summary": "แกะงบการเงินจริงของ NVIDIA, Apple, Amazon และ Tesla จากรายงาน 10-K ที่ยื่นต่อ ก.ล.ต. สหรัฐฯ (SEC) ข้อมูลดิบกว่า 100,000 แถว คัดและทำความสะอาดจนเหลือตารางเดียวที่อ่านง่าย แล้วสรุปเป็นแดชบอร์ดที่บอกว่าแต่ละบริษัททำเงินจากอะไร ในไฟล์ Excel มีทั้งข้อมูลดิบและข้อมูลที่ทำความสะอาดแล้ว",
+   "summary_en": "Real financials of NVIDIA, Apple, Amazon and Tesla, taken from their 10-K filings with the SEC. I cut more than 100,000 raw rows down to one clean table per company, then built dashboards that show where each one really makes its money. The Excel files hold both the raw and the clean data.",
+   "tools": [
+    "Excel",
+    "SQL",
+    "SEC EDGAR",
+    "Data cleaning",
+    "Dashboard design"
+   ],
+   "files": [
+    {
+     "name": "NVIDIA",
+     "src": "assets/files/nvidia-raw-to-dashboard.xlsx",
+     "mb": 2.3
+    },
+    {
+     "name": "Apple",
+     "src": "assets/files/apple-raw-to-dashboard.xlsx",
+     "mb": 2.3
+    },
+    {
+     "name": "Amazon",
+     "src": "assets/files/amazon-raw-to-dashboard.xlsx",
+     "mb": 2.4
+    },
+    {
+     "name": "Tesla",
+     "src": "assets/files/tesla-raw-to-dashboard.xlsx",
+     "mb": 2.1
+    }
+   ],
+   "media": [
+    {
+     "type": "image",
+     "src": "assets/media/dashboard/i0.jpg?v=1797170245",
+     "w": 2400,
+     "h": 1798
+    },
+    {
+     "type": "image",
+     "src": "assets/media/dashboard/i1.jpg?v=1797170245",
+     "w": 2400,
+     "h": 1780
+    },
+    {
+     "type": "image",
+     "src": "assets/media/dashboard/i2.jpg?v=1797170246",
+     "w": 2400,
+     "h": 1840
+    },
+    {
+     "type": "image",
+     "src": "assets/media/dashboard/i3.jpg?v=1797170306",
+     "w": 2400,
+     "h": 1308
     }
    ],
    "works": 0
