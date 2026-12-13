@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:#F3F6F4;color:#16231B;font:15px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif}
+a:focus-visible,button:focus-visible,main:focus-visible{outline:3px solid #0B57D0;outline-offset:2px}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:#107C41;color:#fff}
+.bar h1{flex:1;min-width:0;margin:0;font-size:20px;font-weight:700}
+.back{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:#fff;color:#0B5C30;font-weight:700;text-decoration:none}
+.dl:hover{background:#DDF3E6}
+.tabs{display:flex;gap:4px;padding:10px 20px 0;overflow-x:auto;background:#DCE8E0;flex:none}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:8px 8px 0 0;background:transparent;color:#24402F;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tabs button:hover{background:#EAF2ED}
+.tabs button[aria-selected=true]{background:#fff;color:#0B5C30;box-shadow:inset 0 3px #107C41}
+.note{margin:0;padding:10px 20px;background:#fff;color:#4A5C51;font-size:14px;border-bottom:1px solid #D3DED7}
+main{flex:1;min-height:0;overflow:auto;background:#fff}
+main img{display:block;width:100%;max-width:1400px;height:auto;margin:0 auto}
+table{border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 14px;border-right:1px solid #E1E8E4;border-bottom:1px solid #E1E8E4;text-align:left;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis}
+thead th{position:sticky;top:0;z-index:1;background:#107C41;color:#fff;font-weight:600}
+.rn{background:#F3F6F4;color:#617267;text-align:right;font-weight:400}
+thead .rn{background:#0B5C30;color:#fff}
+td.n{text-align:right}
+tbody tr:hover td{background:#EDF7F1}
+.src td{white-space:normal;max-width:none;overflow-wrap:anywhere}
+.src a{color:#0B5C30}
+@media(max-width:640px){
+  .bar{flex-wrap:wrap;gap:4px 12px;padding:8px 14px 12px}
+  .bar h1{order:2;flex:1 0 100%;font-size:18px}
+  .dl{order:3;flex:1 0 100%;justify-content:center}
+  .tabs{padding:8px 10px 0}.tabs button{padding:0 13px}
+  .note{padding:10px 14px}
+  main img{width:900px;max-width:none}
+}

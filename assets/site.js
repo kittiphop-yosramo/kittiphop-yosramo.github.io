@@ -42,8 +42,8 @@ function relabel(){
 // ข้อความภาษาที่เลือก: ถ้ามีช่อง _en และเลือก EN ใช้ช่องนั้น ไม่มีก็ใช้ภาษาไทย
 const L = (o, k) => (LANG === "en" && o?.[k + "_en"]) || o?.[k];
 const TX = {
-  th: {all: (n, k) => `ทั้งหมด ${n} ชิ้น ในนี้คือ ${k} ชิ้นล่าสุด`, soon: "รูปและวิดีโอของงานนี้กำลังจะตามมา", copy: "คัดลอกลิงก์ผลงานนี้", visit: "เข้าเว็บเลย", files: "ไฟล์ Excel", stack: "เครื่องมือที่ใช้", copied: "คัดลอกแล้ว", img: "ภาพที่"},
-  en: {all: (n, k) => `${n} pieces in total; these are the latest ${k}.`, soon: "Photos and video of this project are on the way.", copy: "Copy link to this project", visit: "Visit website", files: "Excel files", stack: "Tools I used", copied: "Link copied", img: "image"}
+  th: {all: (n, k) => `ทั้งหมด ${n} ชิ้น ในนี้คือ ${k} ชิ้นล่าสุด`, soon: "รูปและวิดีโอของงานนี้กำลังจะตามมา", copy: "คัดลอกลิงก์ผลงานนี้", visit: "เข้าเว็บเลย", files: "ไฟล์ Excel เปิดดูหรือดาวน์โหลดได้เลย", filesHow: "กดชื่อบริษัทเพื่อดูไฟล์ในเบราว์เซอร์ หรือกดดาวน์โหลดเพื่อเก็บไฟล์เต็มไปเปิดใน Excel", open: "เปิดดูไฟล์", dl: "ดาวน์โหลด", stack: "เครื่องมือที่ใช้", copied: "คัดลอกแล้ว", img: "ภาพที่"},
+  en: {all: (n, k) => `${n} pieces in total; these are the latest ${k}.`, soon: "Photos and video of this project are on the way.", copy: "Copy link to this project", visit: "Visit website", files: "Excel files: open or download", filesHow: "Click a company to view its file in the browser, or download the full workbook to open in Excel.", open: "Open file", dl: "Download", stack: "Tools I used", copied: "Link copied", img: "image"}
 };
 const tx = k => TX[LANG][k];
 
@@ -109,15 +109,19 @@ function cover(p){
   return `<div class="text-cover"><b data-pt="${esc(p.slug)}">${esc(PT(p))}</b><span>${esc(p.subtitle || "")}</span></div>`;
 }
 // ตอนผลงาน: แยกเป็นหัวข้อตามประเภท ทุกผลงานโชว์รูปและคลิปทั้งหมดในหน้าเลย ไม่ต้องกดเข้าไปดู
-const SECTIONS = [["3d", "3D", "Models, scenes and renders made in Blender, Fusion 360 and CAD."],
+const SECTIONS = [["data", "Data", "Real company numbers, cleaned up and turned into dashboards."],
+  ["3d", "3D", "Models, scenes and renders made in Blender, Fusion 360 and CAD."],
   ["film", "Clips & film", "Vertical series, short films, shop clips and showreels, from script to final cut."],
   ["motion", "Motion", "Showreels, one-shot films and scroll-driven story pages."],
-  ["data", "Data", "Real company numbers, cleaned up and turned into dashboards."],
   ["web", "Web & tools", "Websites and the back-office tools I build to work faster."]];
 const host = u => new URL(u).host.replace(/^www\./, "");
 // เครื่องมือที่ใช้ แยกตามชิ้นงานย่อย
 const stackHtml = p => (p.stack || []).length ? `<div class="proj-stack"><b data-tx="stack">${tx("stack")}</b><ul>${p.stack.map((s, i) => `<li><span>${esc(s.name)}</span><strong>${esc(s.tool)}</strong><em data-how="${esc(p.slug)}:${i}">${esc(L(s, "how"))}</em></li>`).join("")}</ul></div>` : "";
-const filesHtml = p => (p.files || []).length ? `<p class="proj-files"><b data-tx="files">${tx("files")}</b>${p.files.map(f => `<a href="${esc(f.src)}" download>${esc(f.name)} <small>${esc(f.mb)} MB</small> ↓</a>`).join("")}</p>` : "";
+// ไฟล์ Excel: ปุ่มใหญ่ เปิดดูในเว็บ (sheet.html) หรือดาวน์โหลด
+const XL = `<svg class="xl" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="32" height="40" rx="4" fill="#fff"/><path d="M28 12h12M28 20h12M28 28h12M28 36h12" stroke="#21A366" stroke-width="3"/><rect x="3" y="12" width="24" height="24" rx="3" fill="#0B5C30"/><path d="m10 18 10 12M20 18 10 30" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+const filesHtml = p => (p.files || []).length ? `<section class="proj-files"><h5 data-tx="files">${tx("files")}</h5><p data-tx="filesHow">${tx("filesHow")}</p><ul>${p.files.map(f => `<li>
+  <a class="xl-open" href="sheet.html?f=${encodeURIComponent(f.name.toLowerCase())}" target="_blank" rel="noopener">${XL}<span><strong>${esc(f.name)}</strong><em data-tx="open">${tx("open")}</em></span></a>
+  <a class="xl-dl" href="${esc(f.src)}" download><span aria-hidden="true">↓</span> <span data-tx="dl">${tx("dl")}</span> <small>${esc(f.mb)} MB</small></a></li>`).join("")}</ul></section>` : "";
 function mediaTile(p, m, i){
   const ar = m.w && m.h ? `${m.w}/${m.h}` : "16/9", g = m.w && m.h ? (m.w / m.h).toFixed(3) : "1.778", vert = m.h > m.w ? " vert" : "";
   if(m.type === "video") return `<button class="pm-m${vert}" style="--ar:${ar};--g:${g}" data-slug="${esc(p.slug)}" data-mi="${i}" aria-label="Play ${esc(VT(m))}">
@@ -141,7 +145,7 @@ function renderWork(){
           <h4 data-pt="${esc(p.slug)}">${esc(PT(p))}</h4><p class="proj-sub">${esc(p.subtitle || "")}</p>
           <p class="proj-sum" data-sum="${esc(p.slug)}">${esc(L(p, "summary") || "")}</p>
           ${(p.tools || []).length ? `<ul class="proj-tools">${p.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-          ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener"><b>${esc(host(p.link))}</b><span>${tx("visit")} ↗</span></a>` : ""}${stackHtml(p)}${filesHtml(p)}</div>
+          ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener"><b>${esc(host(p.link))}</b><span>${tx("visit")} ↗</span></a>` : ""}${filesHtml(p)}${stackHtml(p)}</div>
         <div class="proj-media${p.media.length > 5 ? " many" : ""}" style="--sum:${p.media.reduce((t, m) => t + (m.w && m.h ? m.w / m.h : 1.778), 0).toFixed(3)};--n:${p.media.length}">${p.media.length ? p.media.map((m, i) => mediaTile(p, m, i)).join("") : `<p class="proj-soon">${tx("soon")}</p>`}</div>
       </article>`).join("")}</div></section>`;
   }).join("");
@@ -313,7 +317,7 @@ function openCase(slug, from){
   openSheet(`<div class="cs-head"><p class="cs-cat">${esc(CAT[p.cat] || "")}, ${esc(p.year || "")}</p><h2 id="sheetTitle">${esc(PT(p))}</h2>
       <p class="cs-sub">${esc(p.subtitle || "")}</p><p class="cs-sum">${esc(L(p, "summary") || "")}</p>
       <div class="cs-tools">${(p.tools || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
-      ${p.link ? `<a class="btn solid cs-visit" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(tx("visit"))}</a> ` : ""}<button class="btn cs-share" data-share="${esc(p.slug)}">${esc(tx("copy"))}</button>${stackHtml(p)}${filesHtml(p)}</div>
+      ${p.link ? `<a class="btn solid cs-visit" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(tx("visit"))}</a> ` : ""}<button class="btn cs-share" data-share="${esc(p.slug)}">${esc(tx("copy"))}</button>${filesHtml(p)}${stackHtml(p)}</div>
     ${gal ? `<div class="cs-gal">${gal}</div>` : `<p class="cs-note">${esc(tx("soon"))}</p>`}${more}`, from);
   setWorkParam(slug);
 }

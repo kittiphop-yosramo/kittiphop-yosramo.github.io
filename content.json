@@ -12,7 +12,7 @@
   "intro": "ผมทำคลิปแนวตั้ง หนังสั้น และงาน 3D ตั้งแต่เขียนเรื่องจนเรนเดอร์ออกมา แล้วสร้างเครื่องมือหลังบ้านไว้ใช้เองให้ทุกอย่างเร็วขึ้น",
   "about_title": "About My Work",
   "about": [
-    "I explore business, technology, data, and design. I enjoy learning by doing, solving problems, and turning ideas into real projects. I always look for better ways to work and create something useful."
+    "I usually start with a question or something that slows me down. When my video files became hard to find, I built a tool to search them in Thai. When I wanted to know where Amazon’s revenue came from, I used SQL to break it down by business and region. That’s how I like to learn. I pick something I’m curious about and build a project around it."
   ],
   "toolbox": [
     "Claude Code",
@@ -93,6 +93,6 @@
   },
   "intro_en": "I make vertical clips, short films and 3D work, from the first line of the story to the final render, and I build my own back-office tools to make all of it faster.",
   "about_en": [
-    "I explore business, technology, data, and design. I enjoy learning by doing, solving problems, and turning ideas into real projects. I always look for better ways to work and create something useful."
+    "I usually start with a question or something that slows me down. When my video files became hard to find, I built a tool to search them in Thai. When I wanted to know where Amazon’s revenue came from, I used SQL to break it down by business and region. That’s how I like to learn. I pick something I’m curious about and build a project around it."
   ]
 }

@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="assets/cosmos.css?v=17">
 <link rel="stylesheet" href="assets/orbit.css?v=4">
 <link rel="stylesheet" href="assets/fx.css?v=3">
-<link rel="stylesheet" href="assets/showcase.css?v=15">
+<link rel="stylesheet" href="assets/showcase.css?v=17">
 <script>
   // ใช้ธีมที่เลือกไว้ตั้งแต่ก่อนวาดหน้า กันจอกะพริบ
   (function(){ try{ document.documentElement.dataset.theme = "dark"; /* ธีมอวกาศ: มืดอย่างเดียว */ }catch(e){} })();
@@ -84,6 +84,26 @@
     </a>
   </section>
 
+  <!-- WORK -->
+  <section class="block" id="work" aria-labelledby="workTitle">
+    <div class="block-head" data-sector="Sector 01 · Work">
+      <h2 id="workTitle">All work</h2>
+      <div class="filters" role="tablist" aria-label="Jump to a topic" id="filters">
+        <button role="tab" aria-selected="true" data-f="all">All</button>
+        <button role="tab" aria-selected="false" data-f="data">Data</button>
+        <button role="tab" aria-selected="false" data-f="3d">3D</button>
+        <button role="tab" aria-selected="false" data-f="film">Clips &amp; film</button>
+        <button role="tab" aria-selected="false" data-f="web">Web &amp; tools</button>
+      </div>
+    </div>
+    <div class="work-grid" id="workGrid"></div>
+  </section>
+
+  <!-- NUMBERS as a sentence -->
+  <section class="tally" aria-label="Work at a glance">
+    <p id="tally"></p>
+  </section>
+
   <!-- RINGS → KINETIC LINE (pinned) -->
   <section class="interlude" id="interlude" aria-label="Write, shoot, build">
     <div class="il-stage">
@@ -106,26 +126,6 @@
   <section class="move" id="move" aria-label="Make it move">
     <h2 class="move-title" translate="no"><span>Make it</span><em>move</em></h2>
     <div class="move-cards" id="moveCards" aria-hidden="true" translate="no"></div>
-  </section>
-
-  <!-- WORK -->
-  <section class="block" id="work" aria-labelledby="workTitle">
-    <div class="block-head" data-sector="Sector 01 · Work">
-      <h2 id="workTitle">All work</h2>
-      <div class="filters" role="tablist" aria-label="Jump to a topic" id="filters">
-        <button role="tab" aria-selected="true" data-f="all">All</button>
-        <button role="tab" aria-selected="false" data-f="3d">3D</button>
-        <button role="tab" aria-selected="false" data-f="film">Clips &amp; film</button>
-        <button role="tab" aria-selected="false" data-f="data">Data</button>
-        <button role="tab" aria-selected="false" data-f="web">Web &amp; tools</button>
-      </div>
-    </div>
-    <div class="work-grid" id="workGrid"></div>
-  </section>
-
-  <!-- NUMBERS as a sentence -->
-  <section class="tally" aria-label="Work at a glance">
-    <p id="tally"></p>
   </section>
 
   <!-- CLIPS -->
@@ -196,9 +196,9 @@
 
 <script src="assets/gsap/gsap.min.js"></script>
 <script src="assets/gsap/ScrollTrigger.min.js"></script>
-<script type="module" src="assets/site.js?v=38"></script>
+<script type="module" src="assets/site.js?v=39"></script>
 <script type="module" src="assets/motion.js?v=15"></script>
-<script type="module" src="assets/cosmos.js?v=23"></script>
+<script type="module" src="assets/cosmos.js?v=24"></script>
 <script type="module" src="assets/orbit.js?v=4"></script>
 <script type="module" src="assets/fx.js?v=4"></script>
 <script type="module" src="assets/play.js?v=13"></script>

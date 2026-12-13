@@ -90,12 +90,23 @@
 }
 
 /* งานข้อมูล: เต็มความกว้าง แดชบอร์ดแถวละ 2 ให้อ่านตัวเลขได้ + ปุ่มโหลดไฟล์ */
-.proj-files{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px!important;font-size:13px;color:#C9CCF5}
-.proj-files b{font-weight:600;margin-right:4px}
-.proj-files a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(170,178,255,.35);color:#F2F3FF;text-decoration:none;transition:background .2s,border-color .2s}
-.proj-files a:hover{background:rgba(120,120,255,.22);border-color:rgba(210,214,255,.7)}
-.proj-files a:focus-visible{outline:2px solid #EEF0FF;outline-offset:2px}
-.proj-files small{color:#A9AFE0;font-size:11.5px}
+.proj-files{margin:26px 0 24px!important}
+.proj-files h5{margin:0;font:700 clamp(20px,2vw,26px)/1.25 var(--sans);color:#fff}
+.proj-files p{margin:6px 0 0!important;color:#D5D9F7;font-size:15px;line-height:1.5}
+.proj-files ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.proj-files li{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#107C41}
+.proj-files a{text-decoration:none;color:#fff;transition:background .2s}
+.xl-open{display:flex;align-items:center;gap:16px;padding:20px 18px;min-height:104px}
+.xl-open .xl{width:56px;height:56px;flex:none}
+.xl-open span{display:grid;gap:3px}
+.xl-open strong{font-size:23px;line-height:1.15;font-weight:700}
+.xl-open em{font-style:normal;font-size:15.5px;text-decoration:underline;text-underline-offset:3px}
+.xl-open:hover{background:#0E6B38}
+.proj-files .xl-dl{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 16px;background:#E3F5EA;color:#0B4726;font-size:16px;font-weight:700}
+.xl-dl small{font-size:13px;font-weight:500}
+.proj-files .xl-dl:hover{background:#fff}
+.proj-files a:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.proj-files .xl-dl:focus-visible{outline-color:#0B4726}
 .proj-data .pm-m{background:#fff}
 .proj-data .pm-m img{object-fit:contain}
 @media (min-width:901px){
@@ -112,3 +123,6 @@
 .proj-stack li span{color:#9FA6FF;font-size:12px}
 .proj-stack li strong{color:#F2F3FF;font-size:15px;font-weight:650}
 .proj-stack li em{font-style:normal;color:var(--muted);line-height:1.5}
+/* หัวข้อ Data อยู่ใกล้แสงกลางกาแล็กซี ใส่พื้นเข้มให้อ่านออก */
+#w-data .wsec-h{padding:14px 18px 16px;border-radius:16px;background:rgba(5,6,18,.78)}
+#w-data .wsec-h p{color:#D5D9F7}

@@ -273,11 +273,11 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const ORB = (deg, r, h) => V(Math.cos(deg * Math.PI / 180) * r, h, Math.sin(deg * Math.PI / 180) * r);
 const KEYS = [
   ["#top",       V(-10, 7.2, 12.5),   V(0, -3.4, 0)],                         // หน้าแรก: กาแล็กซีเต็มจอ
-  ["#interlude", ORB(150, 16, 3.5),   V(0, 0, 0), SUNBODY,      10,  5.2,  .6],   // ดวงอาทิตย์
-  [".reveal",    ORB(185, 15, 2.2),   V(0, 0, 0), BODY.mercury, 4.6, -2.5,  .2],  // ดาวพุธ
-  ["#move",      ORB(220, 15, 3),     V(0, 0, 0), BODY.venus,   5.5,  3.0, -.4],  // ดาวศุกร์
-  ["#work",      ORB(255, 15, 2.5),   V(0, 0, 0), BODY.earth,   6,   -3.4,  .6],  // โลก + ดวงจันทร์
-  [".tally",     ORB(285, 15, 3.5),   V(0, 0, 0), BODY.uranus,  5.2,  2.9,  0],   // ดาวยูเรนัส
+  ["#work",      ORB(150, 16, 3.5),   V(0, 0, 0), BODY.earth,   6,   -3.4,  .6],  // โลก + ดวงจันทร์
+  [".tally",     ORB(185, 15, 2.2),   V(0, 0, 0), BODY.uranus,  5.2,  2.9,  0],   // ดาวยูเรนัส
+  ["#interlude", ORB(220, 15, 3),   V(0, 0, 0), SUNBODY,      10,  5.2,  .6],   // ดวงอาทิตย์
+  [".reveal",    ORB(255, 15, 2.5),   V(0, 0, 0), BODY.mercury, 4.6, -2.5,  .2],  // ดาวพุธ
+  ["#move",      ORB(285, 15, 3.5),     V(0, 0, 0), BODY.venus,   5.5,  3.0, -.4],  // ดาวศุกร์
   ["#clips",     ORB(315, 15, 2),     V(0, 0, 0), BODY.mars,    4.8, -2.8,  .8],  // ดาวอังคาร
   ["#craft",     ORB(350, 16, 3),     V(0, 0, 0), BODY.jupiter, 8,    4.6, -.6],  // ดาวพฤหัส
   ["#about",     ORB(25, 16, 4),      V(0, 0, 0), BODY.saturn,  7.5, -4.2,  .3],  // ดาวเสาร์
@@ -310,7 +310,7 @@ function arc(a, b, t, out){
 let SECT = 0;
 // ดาวโผล่เฉพาะตอนอยู่ส่วนของตัวเอง (และค่อยๆ ขยายเข้ามาตอนบินใกล้ถึง)
 const SHOW = KEYS.map(([, , , P], k) => P ? [P, k] : null).filter(Boolean);
-SHOW.push([BODY.moon, 4]);
+SHOW.push([BODY.moon, KEYS.findIndex(k => k[0] === "#work")]);
 function showBodies(){ for(const [P, k] of SHOW){ const d = Math.abs(SECT - k), s = d < .3 ? 1 : d > .6 ? 0 : smooth(1 - (d - .3) / .3); P.visible = s > .001; P.scale.setScalar(Math.max(s, .001)); } }
 const pos = KEYS[0][1].clone(), look = KEYS[0][2].clone(), wantPos = new THREE.Vector3(), wantLook = new THREE.Vector3();
 function scrollTarget(){
@@ -336,11 +336,11 @@ window.cosmosWarp = () => warp = 1;
 // ข้อมูลดาวตามลำดับ KEYS (ช่อง 0 = หน้าแรก ไม่มีดาว)
 const INFO = [
   {th: "กาแล็กซี", en: "The galaxy", sth: "หน้าแรก", sen: "Home", tex: null},
+  {th: "โลก", en: "Earth", sth: "ผลงาน", sen: "Work", tex: "earth.jpg", fth: "ดาวดวงเดียวที่รู้ว่ามีสิ่งมีชีวิต (และคนทำคลิป)", fen: "The only known home of life (and clip makers)"},
+  {th: "ดาวยูเรนัส", en: "Uranus", sth: "ตัวเลข", sen: "Numbers", tex: "uranus.jpg", fth: "หมุนตะแคงข้าง แกนเอียงราว 98°", fen: "Spins on its side, tilted about 98°"},
   {th: "ดวงอาทิตย์", en: "The Sun", sth: "เปิดตัว", sen: "Intro", tex: "sun.jpg", fth: "ใหญ่จนใส่โลกได้ราว 1.3 ล้านใบ", fen: "About 1.3 million Earths would fit inside"},
   {th: "ดาวพุธ", en: "Mercury", sth: "แนะนำตัว", sen: "Hello", tex: "mercury.jpg", fth: "หนึ่งปีบนดาวพุธยาวแค่ 88 วัน", fen: "A year here lasts just 88 days"},
   {th: "ดาวศุกร์", en: "Venus", sth: "ทำให้ขยับ", sen: "Make it move", tex: "venus.jpg", fth: "ร้อนที่สุดในระบบสุริยะ ราว 465°C", fen: "The hottest planet, about 465°C"},
-  {th: "โลก", en: "Earth", sth: "ผลงาน", sen: "Work", tex: "earth.jpg", fth: "ดาวดวงเดียวที่รู้ว่ามีสิ่งมีชีวิต (และคนทำคลิป)", fen: "The only known home of life (and clip makers)"},
-  {th: "ดาวยูเรนัส", en: "Uranus", sth: "ตัวเลข", sen: "Numbers", tex: "uranus.jpg", fth: "หมุนตะแคงข้าง แกนเอียงราว 98°", fen: "Spins on its side, tilted about 98°"},
   {th: "ดาวอังคาร", en: "Mars", sth: "คลิป", sen: "Clips", tex: "mars.jpg", fth: "มีภูเขาไฟโอลิมปัส สูงราว 22 กม.", fen: "Home of Olympus Mons, about 22 km tall"},
   {th: "ดาวพฤหัสบดี", en: "Jupiter", sth: "ที่ทำได้", sen: "What I do", tex: "jupiter.jpg", fth: "มวลมากกว่าดาวเคราะห์ดวงอื่นรวมกันราว 2.5 เท่า", fen: "About 2.5× the mass of all other planets combined"},
   {th: "ดาวเสาร์", en: "Saturn", sth: "เกี่ยวกับ", sen: "About", tex: "saturn.jpg", ring: true, fth: "เบากว่าน้ำ ถ้ามีอ่างใหญ่พอจะลอยได้", fen: "Less dense than water: it would float"},
