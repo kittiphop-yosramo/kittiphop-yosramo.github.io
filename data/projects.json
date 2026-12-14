@@ -636,15 +636,15 @@
    "subtitle": "From raw SEC filings to finished dashboards",
    "cat": "data",
    "year": 2026,
-   "summary": "แกะงบการเงินจริงของ NVIDIA, Apple, Amazon และ Tesla จากรายงาน 10-K ที่ยื่นต่อ ก.ล.ต. สหรัฐฯ (SEC) ข้อมูลดิบกว่า 100,000 แถว คัดและทำความสะอาดจนเหลือตารางเดียวที่อ่านง่าย แล้วสรุปเป็นแดชบอร์ดที่บอกว่าแต่ละบริษัททำเงินจากอะไร ในไฟล์ Excel มีทั้งข้อมูลดิบและข้อมูลที่ทำความสะอาดแล้ว",
-   "summary_en": "Real financials of NVIDIA, Apple, Amazon and Tesla, taken from their 10-K filings with the SEC. I cut more than 100,000 raw rows down to one clean table per company, then built dashboards that show where each one really makes its money. The Excel files hold both the raw and the clean data.",
+   "summary": "แกะงบการเงินจริงของ NVIDIA, Apple, Amazon และ Tesla จากรายงาน 10-K ที่ยื่นต่อ ก.ล.ต. สหรัฐฯ (SEC) ข้อมูลดิบกว่า 100,000 แถว คัดและทำความสะอาดจนเหลือตารางเดียวที่อ่านง่าย แล้วสรุปเป็นแดชบอร์ดที่บอกว่าแต่ละบริษัททำเงินจากอะไร ในไฟล์ Excel มีทั้งข้อมูลดิบและข้อมูลที่ทำความสะอาดแล้ว สคริปต์ Python ที่ดึงและทำความสะอาดข้อมูลเขียนร่วมกับ AI (Claude Code)",
+   "summary_en": "Real financials of NVIDIA, Apple, Amazon and Tesla, taken from their 10-K filings with the SEC. I cut more than 100,000 raw rows down to one clean table per company, then built dashboards that show where each one really makes its money. The Excel files hold both the raw and the clean data. The Python scripts that pull and clean the data were written together with an AI assistant (Claude Code).",
    "tools": [
+    "Python",
+    "SEC EDGAR data",
     "Excel",
     "SQL (SQLite)",
-    "DAX",
-    "Tableau calculated fields",
-    "HTML",
-    "SEC EDGAR data"
+    "HTML + SVG charts",
+    "Claude Code (AI)"
    ],
    "files": [
     {
@@ -698,27 +698,27 @@
    "stack": [
     {
      "name": "NVIDIA",
-     "tool": "Power BI data model + DAX",
-     "how": "โมเดลแบบ star schema และสูตร DAX แสดงผลเป็นต้นแบบ HTML",
-     "how_en": "Star schema and DAX measures, shown as an HTML prototype"
+     "tool": "HTML + SVG (Power BI style)",
+     "how": "จัดข้อมูลเป็น star schema (CSV) และเขียนสูตร DAX ไว้ แต่ยังไม่ได้สร้างใน Power BI จริง แดชบอร์ดนี้วาดด้วย HTML/SVG",
+     "how_en": "Star-schema CSVs and DAX measures written for Power BI, but not built in Power BI yet. This board is drawn with HTML/SVG."
     },
     {
      "name": "Apple",
-     "tool": "Tableau calculated fields",
-     "how": "เขียน calculated fields สำหรับ Tableau แสดงผลเป็นต้นแบบ HTML",
-     "how_en": "Calculated fields written for Tableau, shown as an HTML prototype"
+     "tool": "HTML + SVG (Tableau style)",
+     "how": "เขียน calculated fields ไว้สำหรับ Tableau แต่ยังไม่ได้สร้างใน Tableau จริง แดชบอร์ดนี้วาดด้วย HTML/SVG",
+     "how_en": "Calculated fields written for Tableau, but not built in Tableau yet. This board is drawn with HTML/SVG."
     },
     {
      "name": "Amazon",
-     "tool": "SQL (SQLite)",
-     "how": "ใช้ SQL query หาตัวเลขทั้งหมด แสดงผลด้วย HTML",
-     "how_en": "Every number comes from SQL queries, shown in HTML"
+     "tool": "SQL (SQLite) + HTML",
+     "how": "ตัวเลขทุกตัวมาจาก SQL query ในฐานข้อมูล SQLite แล้ววาดกราฟด้วย HTML/SVG",
+     "how_en": "Every number comes from SQL queries on a SQLite database; charts drawn with HTML/SVG."
     },
     {
      "name": "Tesla",
      "tool": "Excel",
-     "how": "ใช้สูตรและกราฟใน Excel ทั้งใบ",
-     "how_en": "Formulas and charts, built fully in Excel"
+     "how": "ไฟล์ Excel จริง มีสูตร 64 จุดและกราฟ 4 กราฟ",
+     "how_en": "A real Excel workbook with 64 formulas and 4 native charts."
     }
    ]
   }
